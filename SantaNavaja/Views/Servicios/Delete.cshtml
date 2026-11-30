@@ -1,0 +1,153 @@
+@model SantaNavaja.Models.Servicio
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Eliminar servicio";
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+}
+
+<div class="container mt-4">
+
+    <h1>Eliminar servicio</h1>
+
+    <p class="text-muted">
+        Confirma la eliminación del servicio seleccionado.
+    </p>
+
+    <hr />
+
+    @* Advertencia de eliminación *@
+    <div class="alert alert-danger" role="alert">
+
+        <h5 class="alert-heading">
+            ¿Estás seguro de eliminar este servicio?
+        </h5>
+
+        <p class="mb-0">
+            Esta acción es permanente y no se puede deshacer.
+            Si el servicio tiene citas asociadas,
+            no podrá eliminarse.
+        </p>
+
+    </div>
+
+    @* Alternativa a la eliminación *@
+    <div class="alert alert-warning" role="alert">
+
+        Si el servicio ya no forma parte del catálogo
+        de SantaNavaja, puedes desactivarlo desde
+        la opción Editar para conservar su historial.
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del servicio
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre
+            </h4>
+
+            <dl class="row">
+
+                @* Identificador *@
+                <dt class="col-sm-4">Identificador</dt>
+
+                <dd class="col-sm-8">
+                    @Model.IdServicio
+                </dd>
+
+                @* Nombre *@
+                <dt class="col-sm-4">Nombre</dt>
+
+                <dd class="col-sm-8">
+                    @Model.Nombre
+                </dd>
+
+                @* Descripción *@
+                <dt class="col-sm-4">Descripción</dt>
+
+                <dd class="col-sm-8">
+
+                    @(string.IsNullOrWhiteSpace(Model.Descripcion)
+                        ? "Sin descripción"
+                        : Model.Descripcion)
+
+                </dd>
+
+                @* Precio *@
+                <dt class="col-sm-4">Precio</dt>
+
+                <dd class="col-sm-8 fw-semibold">
+                    @Model.Precio.ToString("C2", cultura) MXN
+                </dd>
+
+                @* Duración *@
+                <dt class="col-sm-4">Duración</dt>
+
+                <dd class="col-sm-8">
+                    @Model.DuracionMinutos minutos
+                </dd>
+
+                @* Estado *@
+                <dt class="col-sm-4">Estado</dt>
+
+                <dd class="col-sm-8">
+
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Inactivo
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+        </div>
+
+        @* Formulario de eliminación *@
+        <div class="card-footer">
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.IdServicio"
+                  method="post">
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Eliminar definitivamente
+                    </button>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdServicio"
+                       class="btn btn-outline-warning">
+                        Editar o desactivar
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

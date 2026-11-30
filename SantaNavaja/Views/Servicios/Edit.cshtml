@@ -1,0 +1,194 @@
+@model SantaNavaja.Models.Servicio
+
+@{
+    ViewData["Title"] = "Editar servicio";
+}
+
+<div class="container mt-4">
+
+    <h1>Editar servicio</h1>
+
+    <p class="text-muted">
+        Actualiza la información, precio y disponibilidad
+        del servicio seleccionado.
+    </p>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.IdServicio"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                @* Identificador del servicio *@
+                <input type="hidden" asp-for="IdServicio" />
+
+                @* Nombre del servicio *@
+                <div class="mb-3">
+
+                    <label asp-for="Nombre"
+                           class="form-label"></label>
+
+                    <input asp-for="Nombre"
+                           class="form-control" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Descripción del servicio *@
+                <div class="mb-3">
+
+                    <label asp-for="Descripcion"
+                           class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea asp-for="Descripcion"
+                              class="form-control"
+                              rows="4"
+                              maxlength="250"></textarea>
+
+                    <span asp-validation-for="Descripcion"
+                          class="text-danger"></span>
+
+                    <small class="text-muted">
+                        Campo opcional. Máximo 250 caracteres.
+                    </small>
+
+                </div>
+
+                @* Precio del servicio *@
+                <div class="mb-3">
+
+                    <label asp-for="Precio"
+                           class="form-label">
+                        Precio
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">$</span>
+
+                        <input asp-for="Precio"
+                               type="number"
+                               min="0"
+                               max="99999999.99"
+                               step="0.01"
+                               class="form-control" />
+
+                        <span class="input-group-text">MXN</span>
+
+                    </div>
+
+                    <span asp-validation-for="Precio"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Duración del servicio *@
+                <div class="mb-3">
+
+                    <label asp-for="DuracionMinutos"
+                           class="form-label">
+                        Duración del servicio
+                    </label>
+
+                    <div class="input-group">
+
+                        <input asp-for="DuracionMinutos"
+                               type="number"
+                               min="1"
+                               step="1"
+                               class="form-control" />
+
+                        <span class="input-group-text">
+                            minutos
+                        </span>
+
+                    </div>
+
+                    <span asp-validation-for="DuracionMinutos"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Disponibilidad del servicio *@
+                <div class="card bg-light mb-3">
+
+                    <div class="card-body">
+
+                        <h6 class="card-title">
+                            Disponibilidad del servicio
+                        </h6>
+
+                        <div class="form-check form-switch">
+
+                            <input asp-for="Activo"
+                                   class="form-check-input"
+                                   role="switch" />
+
+                            <label asp-for="Activo"
+                                   class="form-check-label">
+                                Servicio activo
+                            </label>
+
+                        </div>
+
+                        <span asp-validation-for="Activo"
+                              class="text-danger"></span>
+
+                        <small class="text-muted">
+                            Al desactivar el servicio,
+                            se conservará su información,
+                            pero no estará disponible
+                            para nuevas citas.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                @* Advertencia sobre cambios comerciales *@
+                <div class="alert alert-info">
+
+                    Los cambios de precio y duración
+                    actualizarán el catálogo sin modificar
+                    los valores acordados en las citas existentes.
+
+                </div>
+
+                @* Botones de administración *@
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
