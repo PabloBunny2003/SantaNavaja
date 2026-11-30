@@ -1,0 +1,165 @@
+@model IEnumerable<SantaNavaja.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="container mt-4">
+
+    @* Encabezado del módulo *@
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Clientes</h1>
+            <p class="text-muted">
+                Administración de clientes de SantaNavaja.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo cliente
+        </a>
+    </div>
+
+    @* Notificaciones *@
+    @if (TempData["Success"] is string mensajeExito)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+            @mensajeExito
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    @if (TempData["Error"] is string mensajeError)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+            @mensajeError
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    @* Formulario de búsqueda *@
+    <form asp-action="Index" method="get" class="mb-4">
+
+        <div class="input-group">
+
+            <input type="search"
+                   name="buscar"
+                   value="@ViewData["Buscar"]"
+                   class="form-control"
+                   aria-label="Buscar clientes"
+                   placeholder="Buscar por nombre, teléfono o correo..." />
+
+            <button type="submit" class="btn btn-dark">
+                Buscar
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Limpiar
+            </a>
+
+        </div>
+
+    </form>
+
+    @* Contador de resultados *@
+    <p class="text-muted">
+        Registros encontrados: <strong>@Model.Count()</strong>
+    </p>
+
+    @* Tabla de clientes *@
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Fecha de registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.IdCliente</td>
+
+                            <td>
+                                @item.Nombre @item.Apellidos
+                            </td>
+
+                            <td>@item.Telefono</td>
+
+                            <td>
+                                @(item.Correo ?? "Sin correo")
+                            </td>
+
+                            <td>
+                                @item.FechaRegistro.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdCliente"
+                                       class="btn btn-outline-info btn-sm">
+                                        Detalles
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IdCliente"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IdCliente"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-muted py-4">
+
+                            No se encontraron clientes.
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
