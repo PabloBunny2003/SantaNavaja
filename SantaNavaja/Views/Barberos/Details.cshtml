@@ -1,0 +1,123 @@
+@model SantaNavaja.Models.Barbero
+
+@{
+    ViewData["Title"] = "Detalles del barbero";
+}
+
+<div class="container mt-4">
+
+    <h1>Detalles del barbero</h1>
+
+    <p class="text-muted">
+        Consulta la información del personal de SantaNavaja.
+    </p>
+
+    <hr />
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del barbero
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre @Model.Apellidos
+            </h4>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">
+                    @Model.IdBarbero
+                </dd>
+
+                <dt class="col-sm-4">Nombre</dt>
+                <dd class="col-sm-8">
+                    @Model.Nombre
+                </dd>
+
+                <dt class="col-sm-4">Apellidos</dt>
+                <dd class="col-sm-8">
+                    @Model.Apellidos
+                </dd>
+
+                <dt class="col-sm-4">Especialidad</dt>
+                <dd class="col-sm-8">
+                    @Model.Especialidad
+                </dd>
+
+                <dt class="col-sm-4">Teléfono</dt>
+                <dd class="col-sm-8">
+                    @Model.Telefono
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Inactivo
+                        </span>
+                    }
+
+                </dd>
+
+                <dt class="col-sm-4">
+                    Fecha de contratación
+                </dt>
+
+                <dd class="col-sm-8">
+                    @(Model.FechaContratacion?.ToString("dd/MM/yyyy")
+                        ?? "Sin fecha registrada")
+                </dd>
+
+            </dl>
+
+            @* Información sobre disponibilidad *@
+            @if (Model.Activo)
+            {
+                <div class="alert alert-success mb-0">
+                    El barbero está habilitado para recibir nuevas citas.
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-secondary mb-0">
+                    El barbero está inactivo.
+                    Su historial de citas se conserva.
+                </div>
+            }
+
+        </div>
+
+        <div class="card-footer">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.IdBarbero"
+                   class="btn btn-warning">
+                    Editar barbero
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al listado
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

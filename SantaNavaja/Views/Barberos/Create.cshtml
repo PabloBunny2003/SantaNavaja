@@ -1,0 +1,142 @@
+@model SantaNavaja.Models.Barbero
+
+@{
+    ViewData["Title"] = "Nuevo barbero";
+}
+
+<div class="container mt-4">
+
+    <h1>Nuevo barbero</h1>
+
+    <p class="text-muted">
+        Completa la información para registrar
+        un nuevo integrante de SantaNavaja.
+    </p>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                @* Nombre *@
+                <div class="mb-3">
+
+                    <label asp-for="Nombre"
+                           class="form-label"></label>
+
+                    <input asp-for="Nombre"
+                           class="form-control"
+                           placeholder="Ingresa el nombre" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Apellidos *@
+                <div class="mb-3">
+
+                    <label asp-for="Apellidos"
+                           class="form-label"></label>
+
+                    <input asp-for="Apellidos"
+                           class="form-control"
+                           placeholder="Ingresa los apellidos" />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Especialidad *@
+                <div class="mb-3">
+
+                    <label asp-for="Especialidad"
+                           class="form-label"></label>
+
+                    <input asp-for="Especialidad"
+                           class="form-control"
+                           placeholder="Ej. Fade y degradados" />
+
+                    <span asp-validation-for="Especialidad"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Teléfono *@
+                <div class="mb-3">
+
+                    <label asp-for="Telefono"
+                           class="form-label"></label>
+
+                    <input asp-for="Telefono"
+                           type="tel"
+                           class="form-control"
+                           placeholder="Ingresa el teléfono" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger"></span>
+
+                </div>
+
+                @* Fecha de contratación *@
+                <div class="mb-3">
+
+                    <label asp-for="FechaContratacion"
+                           class="form-label"></label>
+
+                    <input asp-for="FechaContratacion"
+                           type="date"
+                           class="form-control" />
+
+                    <span asp-validation-for="FechaContratacion"
+                          class="text-danger"></span>
+
+                    <small class="text-muted">
+                        Campo opcional.
+                    </small>
+
+                </div>
+
+                @* Estado inicial del barbero *@
+                <div class="alert alert-info">
+
+                    El barbero se registrará como activo.
+                    Podrás modificar su disponibilidad
+                    posteriormente desde la opción Editar.
+
+                </div>
+
+                @* Botones de administración *@
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Registrar barbero
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

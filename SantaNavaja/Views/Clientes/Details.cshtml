@@ -1,0 +1,100 @@
+@model SantaNavaja.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del cliente";
+}
+
+<div class="container mt-4">
+
+    <h1>Detalles del cliente</h1>
+
+    <p class="text-muted">
+        Consulta la información del cliente registrado.
+    </p>
+
+    <hr />
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del cliente
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre @Model.Apellidos
+            </h4>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">
+                    Identificador
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.IdCliente
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(m => m.Nombre)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(m => m.Nombre)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(m => m.Apellidos)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(m => m.Apellidos)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(m => m.Telefono)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(m => m.Telefono)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(m => m.Correo)
+                </dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.Correo)
+                        ? "Sin correo registrado"
+                        : Model.Correo)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(m => m.FechaRegistro)
+                </dt>
+                <dd class="col-sm-8">
+                    @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <div class="d-flex gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.IdCliente"
+                   class="btn btn-warning">
+                    Editar cliente
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al listado
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

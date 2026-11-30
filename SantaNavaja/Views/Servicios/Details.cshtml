@@ -1,0 +1,136 @@
+@model SantaNavaja.Models.Servicio
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Detalles del servicio";
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+}
+
+<div class="container mt-4">
+
+    <h1>Detalles del servicio</h1>
+
+    <p class="text-muted">
+        Consulta la información del catálogo de SantaNavaja.
+    </p>
+
+    <hr />
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del servicio
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre
+            </h4>
+
+            <dl class="row">
+
+                @* Identificador *@
+                <dt class="col-sm-4">Identificador</dt>
+
+                <dd class="col-sm-8">
+                    @Model.IdServicio
+                </dd>
+
+                @* Nombre *@
+                <dt class="col-sm-4">Nombre</dt>
+
+                <dd class="col-sm-8">
+                    @Model.Nombre
+                </dd>
+
+                @* Descripción *@
+                <dt class="col-sm-4">Descripción</dt>
+
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.Descripcion)
+                        ? "Sin descripción"
+                        : Model.Descripcion)
+                </dd>
+
+                @* Precio *@
+                <dt class="col-sm-4">Precio</dt>
+
+                <dd class="col-sm-8 fw-semibold">
+                    @Model.Precio.ToString("C2", cultura) MXN
+                </dd>
+
+                @* Duración *@
+                <dt class="col-sm-4">Duración</dt>
+
+                <dd class="col-sm-8">
+                    @Model.DuracionMinutos minutos
+                </dd>
+
+                @* Estado *@
+                <dt class="col-sm-4">Estado</dt>
+
+                <dd class="col-sm-8">
+
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Inactivo
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+            @* Información de disponibilidad *@
+            @if (Model.Activo)
+            {
+                <div class="alert alert-success mb-0">
+
+                    El servicio está habilitado en el catálogo
+                    para nuevas citas.
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-secondary mb-0">
+
+                    El servicio está inactivo.
+                    Su información e historial se conservan.
+
+                </div>
+            }
+
+        </div>
+
+        @* Botones de administración *@
+        <div class="card-footer">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.IdServicio"
+                   class="btn btn-warning">
+                    Editar servicio
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Volver al listado
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

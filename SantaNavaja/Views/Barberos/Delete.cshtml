@@ -1,0 +1,142 @@
+@model SantaNavaja.Models.Barbero
+
+@{
+    ViewData["Title"] = "Eliminar barbero";
+}
+
+<div class="container mt-4">
+
+    <h1>Eliminar barbero</h1>
+
+    <p class="text-muted">
+        Confirma la eliminación del barbero seleccionado.
+    </p>
+
+    <hr />
+
+    @* Advertencia de eliminación *@
+    <div class="alert alert-danger" role="alert">
+
+        <h5 class="alert-heading">
+            ¿Estás seguro de eliminar este barbero?
+        </h5>
+
+        <p class="mb-0">
+            Esta acción es permanente y no se puede deshacer.
+            Si el barbero tiene citas asociadas, no podrá eliminarse.
+        </p>
+
+    </div>
+
+    @* Alternativa a la eliminación *@
+    <div class="alert alert-warning" role="alert">
+
+        Si el barbero ya no trabaja en SantaNavaja,
+        puedes desactivarlo desde la opción Editar
+        para conservar su historial de citas.
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del barbero
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre @Model.Apellidos
+            </h4>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">
+                    @Model.IdBarbero
+                </dd>
+
+                <dt class="col-sm-4">Nombre</dt>
+                <dd class="col-sm-8">
+                    @Model.Nombre
+                </dd>
+
+                <dt class="col-sm-4">Apellidos</dt>
+                <dd class="col-sm-8">
+                    @Model.Apellidos
+                </dd>
+
+                <dt class="col-sm-4">Especialidad</dt>
+                <dd class="col-sm-8">
+                    @Model.Especialidad
+                </dd>
+
+                <dt class="col-sm-4">Teléfono</dt>
+                <dd class="col-sm-8">
+                    @Model.Telefono
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Inactivo
+                        </span>
+                    }
+
+                </dd>
+
+                <dt class="col-sm-4">
+                    Fecha de contratación
+                </dt>
+
+                <dd class="col-sm-8">
+                    @(Model.FechaContratacion?.ToString("dd/MM/yyyy")
+                        ?? "Sin fecha registrada")
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.IdBarbero"
+                  method="post">
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Eliminar definitivamente
+                    </button>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdBarbero"
+                       class="btn btn-outline-warning">
+                        Editar o desactivar
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

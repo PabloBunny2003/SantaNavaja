@@ -1,0 +1,118 @@
+@model SantaNavaja.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<div class="container mt-4">
+
+    <h1>Editar cliente</h1>
+
+    <p class="text-muted">
+        Actualiza la información personal del cliente.
+    </p>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.IdCliente"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                @* Identificador del cliente *@
+                <input type="hidden" asp-for="IdCliente" />
+
+                <div class="mb-3">
+                    <label asp-for="Nombre"
+                           class="form-label"></label>
+
+                    <input asp-for="Nombre"
+                           class="form-control" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Apellidos"
+                           class="form-label"></label>
+
+                    <input asp-for="Apellidos"
+                           class="form-control" />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefono"
+                           class="form-label"></label>
+
+                    <input asp-for="Telefono"
+                           type="tel"
+                           class="form-control" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Correo"
+                           class="form-label"></label>
+
+                    <input asp-for="Correo"
+                           type="email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Correo"
+                          class="text-danger"></span>
+                </div>
+
+                @* Información de solo lectura *@
+                <div class="mb-3">
+                    <label class="form-label">
+                        Fecha de registro
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")"
+                           readonly />
+
+                    <small class="text-muted">
+                        La fecha de registro no puede modificarse.
+                    </small>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,98 @@
+@model SantaNavaja.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<div class="container mt-4">
+
+    <h1>Eliminar cliente</h1>
+
+    <p class="text-muted">
+        Confirma la eliminación del cliente seleccionado.
+    </p>
+
+    <hr />
+
+    <div class="alert alert-danger" role="alert">
+
+        <h5 class="alert-heading">
+            ¿Estás seguro de eliminar este cliente?
+        </h5>
+
+        <p class="mb-0">
+            Esta acción es permanente y no se puede deshacer.
+            Si el cliente tiene citas asociadas, no podrá eliminarse.
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            Información del cliente
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title mb-4">
+                @Model.Nombre @Model.Apellidos
+            </h4>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">@Model.IdCliente</dd>
+
+                <dt class="col-sm-4">Nombre</dt>
+                <dd class="col-sm-8">@Model.Nombre</dd>
+
+                <dt class="col-sm-4">Apellidos</dt>
+                <dd class="col-sm-8">@Model.Apellidos</dd>
+
+                <dt class="col-sm-4">Teléfono</dt>
+                <dd class="col-sm-8">@Model.Telefono</dd>
+
+                <dt class="col-sm-4">Correo electrónico</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.Correo)
+                        ? "Sin correo registrado"
+                        : Model.Correo)
+                </dd>
+
+                <dt class="col-sm-4">Fecha de registro</dt>
+                <dd class="col-sm-8">
+                    @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.IdCliente"
+                  method="post">
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Eliminar definitivamente
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
