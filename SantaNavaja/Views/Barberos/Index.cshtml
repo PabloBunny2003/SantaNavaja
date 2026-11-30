@@ -1,0 +1,290 @@
+@model IEnumerable<SantaNavaja.Models.Barbero>
+
+@{
+    ViewData["Title"] = "Barberos";
+    var estado = ViewData["Estado"]?.ToString() ?? "todos";
+}
+
+<div class="container mt-4">
+
+    @* Encabezado del módulo *@
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Barberos</h1>
+
+            <p class="text-muted">
+                Administración del personal de SantaNavaja.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo barbero
+        </a>
+
+    </div>
+
+    @* Notificaciones *@
+    @if (TempData["Success"] is string mensajeExito)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @mensajeExito
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] is string mensajeError)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            @mensajeError
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    @* Indicadores del personal *@
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total de barberos
+                    </h6>
+
+                    <h2>
+                        @ViewData["TotalBarberos"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Barberos activos
+                    </h6>
+
+                    <h2 class="text-success">
+                        @ViewData["BarberosActivos"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Barberos inactivos
+                    </h6>
+
+                    <h2 class="text-secondary">
+                        @ViewData["BarberosInactivos"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @* Buscador y filtro por estado *@
+    <form asp-action="Index" method="get" class="mb-4">
+
+        <div class="row g-2">
+
+            <div class="col-md-6">
+
+                <input type="search"
+                       name="buscar"
+                       value="@ViewData["Buscar"]"
+                       class="form-control"
+                       aria-label="Buscar barberos"
+                       placeholder="Buscar por nombre, especialidad o teléfono..." />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select name="estado"
+                        class="form-select"
+                        aria-label="Filtrar por estado">
+
+                    <option value="todos"
+                            selected="@(estado == "todos")">
+                        Todos los barberos
+                    </option>
+
+                    <option value="activos"
+                            selected="@(estado == "activos")">
+                        Activos
+                    </option>
+
+                    <option value="inactivos"
+                            selected="@(estado == "inactivos")">
+                        Inactivos
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-dark">
+                        Buscar
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    @* Contador de resultados *@
+    <p class="text-muted">
+        Registros encontrados:
+        <strong>@Model.Count()</strong>
+    </p>
+
+    @* Tabla de barberos *@
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Fecha de contratación</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.IdBarbero</td>
+
+                            <td>
+                                @item.Nombre @item.Apellidos
+                            </td>
+
+                            <td>@item.Especialidad</td>
+
+                            <td>@item.Telefono</td>
+
+                            <td>
+
+                                @if (item.Activo)
+                                {
+                                    <span class="badge bg-success">
+                                        Activo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Inactivo
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+                                @(item.FechaContratacion?.ToString("dd/MM/yyyy")
+                                    ?? "Sin fecha")
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdBarbero"
+                                       class="btn btn-outline-info btn-sm">
+                                        Detalles
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IdBarbero"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IdBarbero"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="7"
+                            class="text-center text-muted py-4">
+
+                            No se encontraron barberos.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,145 +1,39 @@
-﻿<!DOCTYPE html>
-<html lang="es-MX">
+﻿<ul class="navbar-nav flex-grow-1">
 
-<head>
-    <meta charset="utf-8" />
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-area=""
+           asp-controller="Home"
+           asp-action="Index">
+            Inicio
+        </a>
+    </li>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-area=""
+           asp-controller="Clientes"
+           asp-action="Index">
+            Clientes
+        </a>
+    </li>
 
-    <title>@ViewData["Title"] - SantaNavaja</title>
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-area=""
+           asp-controller="Barberos"
+           asp-action="Index">
+            Barberos
+        </a>
+    </li>
 
-    <script type="importmap"></script>
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-area=""
+           asp-controller="Home"
+           asp-action="Privacy">
+            Privacidad
+        </a>
+    </li>
 
-    <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-    <link rel="stylesheet"
-          href="~/css/site.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/SantaNavaja.styles.css"
-          asp-append-version="true" />
-</head>
-
-<body>
-
-    @* Encabezado y menú de navegación *@
-    <header>
-
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-
-            <div class="container-fluid">
-
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    SantaNavaja
-                </a>
-
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Alternar navegación">
-
-                    <span class="navbar-toggler-icon"></span>
-
-                </button>
-
-                <div id="navbarSupportedContent"
-                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-
-                    <ul class="navbar-nav flex-grow-1">
-
-                        @* Módulo de inicio *@
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Inicio
-                            </a>
-
-                        </li>
-
-                        @* Módulo de clientes *@
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Clientes"
-                               asp-action="Index">
-                                Clientes
-                            </a>
-
-                        </li>
-
-                        @* Política de privacidad *@
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Privacidad
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-    @* Contenido dinámico de las vistas *@
-    <div class="container">
-
-        <main role="main" class="pb-3">
-
-            @RenderBody()
-
-        </main>
-
-    </div>
-
-    @* Pie de página *@
-    <footer class="border-top footer text-muted">
-
-        <div class="container">
-
-            &copy; @DateTime.Now.Year - SantaNavaja -
-
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Privacidad
-            </a>
-
-        </div>
-
-    </footer>
-
-    @* Bibliotecas JavaScript *@
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="~/js/site.js"
-            asp-append-version="true"></script>
-
-    @await RenderSectionAsync("Scripts", required: false)
-
-</body>
-
-</html>
+</ul>
