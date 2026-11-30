@@ -13,22 +13,26 @@ namespace SantaNavaja.Models
         [StringLength(100)]
         public string Nombre { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El apellido es obligatorio.")]
+        [Required(ErrorMessage = "Los apellidos son obligatorios.")]
         [StringLength(100)]
-        public string Apellido { get; set; } = string.Empty;
+        public string Apellidos { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El teléfono es obligatorio.")]
         [StringLength(15)]
-        [Phone]
+        [Column(TypeName = "varchar(15)")]
+        [Phone(ErrorMessage = "Ingresa un teléfono válido.")]
         [Display(Name = "Teléfono")]
         public string Telefono { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "El correo es obligatorio.")]
         [StringLength(100)]
-        [EmailAddress]
+        [EmailAddress(ErrorMessage = "Ingresa un correo válido.")]
         [Display(Name = "Correo electrónico")]
-        public string Correo { get; set; } = string.Empty;
+        public string? Correo { get; set; }
 
+        [Display(Name = "Fecha de registro")]
+        public DateTime FechaRegistro { get; set; }
+
+        // Propiedad de navegación
         public ICollection<Cita> Citas { get; set; }
             = new List<Cita>();
     }

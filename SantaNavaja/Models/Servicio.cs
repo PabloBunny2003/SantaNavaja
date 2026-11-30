@@ -13,20 +13,25 @@ namespace SantaNavaja.Models
         [StringLength(100)]
         public string Nombre { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "La descripción es obligatoria.")]
         [StringLength(250)]
         [Display(Name = "Descripción")]
-        public string Descripcion { get; set; } = string.Empty;
+        public string? Descripcion { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
-        [Range(1, 100000, ErrorMessage = "Ingresa un precio válido.")]
+        [Range(0, 99999999.99,
+            ErrorMessage = "Ingresa un precio válido.")]
         [Display(Name = "Precio (MXN)")]
         public decimal Precio { get; set; }
 
-        [Range(1, 480, ErrorMessage = "Ingresa una duración válida.")]
+        [Range(1, int.MaxValue,
+            ErrorMessage = "La duración debe ser mayor que cero.")]
         [Display(Name = "Duración en minutos")]
         public int DuracionMinutos { get; set; }
 
+        [Display(Name = "Servicio activo")]
+        public bool Activo { get; set; } = true;
+
+        // Propiedad de navegación
         public ICollection<Cita> Citas { get; set; }
             = new List<Cita>();
     }
