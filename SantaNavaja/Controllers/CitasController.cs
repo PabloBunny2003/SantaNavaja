@@ -589,6 +589,23 @@ namespace SantaNavaja.Controllers
             }
 
             DateTime fin = inicio.AddMinutes(duracion);
+            // ====================================
+            // Validar finalización temporal
+            // ====================================
+
+            if (citaExistente != null &&
+                citaExistente.Estado == "Confirmada" &&
+                modelo.Estado == "Completada" &&
+                DateTime.Now < fin)
+            {
+                ModelState.AddModelError(
+                    nameof(modelo.Estado),
+                    "No puedes completar la cita antes de " +
+                    "su finalización programada: " +
+                    fin.ToString("dd/MM/yyyy HH:mm") + ".");
+
+                return;
+            }
 
             // ====================================
             // Validar disponibilidad del barbero
