@@ -1,8 +1,716 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model SantaNavaja.ViewModels.DashboardViewModel
+@using System.Globalization
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Panel de control";
+
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+
+    var indicadores = new[]
+    {
+        new
+        {
+            Titulo = "Clientes registrados",
+            Valor = Model.TotalClientes.ToString(),
+            Icono = "bi-people",
+            Descripcion = "Cartera de clientes",
+            Controlador = "Clientes"
+        },
+        new
+        {
+            Titulo = "Barberos activos",
+            Valor = Model.BarberosActivos.ToString(),
+            Icono = "bi-scissors",
+            Descripcion = $"De {Model.TotalBarberos} registrados",
+            Controlador = "Barberos"
+        },
+        new
+        {
+            Titulo = "Servicios activos",
+            Valor = Model.ServiciosActivos.ToString(),
+            Icono = "bi-list-check",
+            Descripcion = $"De {Model.TotalServicios} registrados",
+            Controlador = "Servicios"
+        },
+        new
+        {
+            Titulo = "Citas de hoy",
+            Valor = Model.CitasHoy.ToString(),
+            Icono = "bi-calendar-event",
+            Descripcion = "Reservaciones no canceladas",
+            Controlador = "Citas"
+        },
+        new
+        {
+            Titulo = "Valor completado del mes",
+            Valor = Model.IngresosMes.ToString("C2", cultura),
+            Icono = "bi-wallet2",
+            Descripcion = "Importe estimado en MXN",
+            Controlador = "Citas"
+        },
+        new
+        {
+            Titulo = "Ticket promedio mensual",
+            Valor = Model.TicketPromedio.ToString("C2", cultura),
+            Icono = "bi-graph-up-arrow",
+            Descripcion = "Por servicio completado",
+            Controlador = "Citas"
+        }
+    };
+
+    var estados = new[]
+    {
+        new
+        {
+            Nombre = "Pendientes",
+            Total = Model.CitasPendientes,
+            Color = "#C5A572"
+        },
+        new
+        {
+            Nombre = "Confirmadas",
+            Total = Model.CitasConfirmadas,
+            Color = "#7799BD"
+        },
+        new
+        {
+            Nombre = "Completadas",
+            Total = Model.CitasCompletadas,
+            Color = "#6EAD8D"
+        },
+        new
+        {
+            Nombre = "Canceladas",
+            Total = Model.CitasCanceladas,
+            Color = "#D99191"
+        }
+    };
+
+    var maximoServicios = Model.ServiciosPopulares
+        .Select(s => s.TotalCitas)
+        .DefaultIfEmpty(1)
+        .Max();
+
+    var datosGraficas = new
+    {
+        actividad = new
+        {
+            etiquetas = Model.ActividadSemanal
+                .Select(a => a.Fecha.ToString("ddd dd", cultura)),
+
+            citas = Model.ActividadSemanal
+                .Select(a => a.TotalCitas),
+
+            completadas = Model.ActividadSemanal
+                .Select(a => a.CitasCompletadas)
+        },
+
+        estados = new
+        {
+            etiquetas = estados.Select(e => e.Nombre),
+            valores = estados.Select(e => e.Total),
+            colores = estados.Select(e => e.Color)
+        }
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="sn-dashboard">
+
+    @* Encabezado principal *@
+    <section class="sn-dashboard-header mb-4">
+
+        <div>
+
+            <div class="sn-eyebrow">
+                Resumen operativo
+            </div>
+
+            <h1>Panel de control</h1>
+
+            <p class="text-muted mb-0">
+                El control de tu barbería, en un solo lugar.
+            </p>
+
+        </div>
+
+        <a asp-controller="Citas"
+           asp-action="Create"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-lg me-2"
+               aria-hidden="true"></i>
+
+            Nueva cita
+
+        </a>
+
+    </section>
+
+    @* Indicadores principales *@
+    <section class="row g-3 mb-4"
+             aria-label="Indicadores principales">
+
+        @foreach (var indicador in indicadores)
+        {
+            <div class="col-sm-6 col-xl-4">
+
+                <div class="card sn-kpi-card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex
+                            justify-content-between
+                            align-items-start mb-3">
+
+                            <div class="sn-kpi-icon">
+
+                                <i class="bi @indicador.Icono"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <a asp-controller="@indicador.Controlador"
+                               asp-action="Index"
+                               class="sn-icon-link"
+                               aria-label="Consultar @indicador.Titulo">
+
+                                <i class="bi bi-arrow-up-right"
+                                   aria-hidden="true"></i>
+
+                            </a>
+
+                        </div>
+
+                        <div class="sn-kpi-label">
+                            @indicador.Titulo
+                        </div>
+
+                        <div class="sn-kpi-value">
+                            @indicador.Valor
+                        </div>
+
+                        <small class="text-muted">
+                            @indicador.Descripcion
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+    @* Actividad semanal y estados *@
+    <section class="row g-3 mb-4">
+
+        @* Gráfica de actividad semanal *@
+        <div class="col-xl-8">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-section-header">
+
+                        <div>
+
+                            <h5>Actividad semanal</h5>
+
+                            <p class="text-muted">
+                                Últimos siete días naturales.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-bar-chart"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="sn-chart-container" hidden>
+
+                        <canvas id="actividadChart"
+                                role="img"
+                                aria-label="Reservaciones y citas completadas de los últimos siete días">
+                        </canvas>
+
+                    </div>
+
+                    @* Datos accesibles y respaldo sin gráfica *@
+                    <details id="actividadDatos" open class="mt-3">
+
+                        <summary class="text-muted">
+                            Consultar datos de actividad
+                        </summary>
+
+                        <div class="table-responsive mt-3">
+
+                            <table class="table table-sm">
+
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Citas</th>
+                                        <th>Completadas</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var dia in Model.ActividadSemanal)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @dia.Fecha.ToString("dd/MM/yyyy")
+                                            </td>
+                                            <td>@dia.TotalCitas</td>
+                                            <td>@dia.CitasCompletadas</td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Distribución de estados *@
+        <div class="col-xl-4">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-section-header">
+
+                        <div>
+
+                            <h5>Estado de citas</h5>
+
+                            <p class="text-muted">
+                                Distribución histórica.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-pie-chart"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    @if (Model.TotalCitas > 0)
+                    {
+                        <div class="sn-doughnut-container" hidden>
+
+                            <canvas id="estadosChart"
+                                    role="img"
+                                    aria-label="Distribución de citas por estado">
+                            </canvas>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="sn-empty-state">
+
+                            <i class="bi bi-calendar-x"
+                               aria-hidden="true"></i>
+
+                            <p>No hay citas registradas.</p>
+
+                        </div>
+                    }
+
+                    <div class="sn-chart-legend mt-3">
+
+                        @foreach (var estado in estados)
+                        {
+                            var porcentaje = Model.TotalCitas > 0
+                                ? (decimal)estado.Total /
+                                    Model.TotalCitas * 100
+                                : 0m;
+
+                            <div class="sn-legend-item">
+
+                                <span class="sn-legend-dot"
+                                      style="background-color: @estado.Color;">
+                                </span>
+
+                                <span>@estado.Nombre</span>
+
+                                <strong class="ms-auto">
+                                    @estado.Total
+                                </strong>
+
+                                <small class="text-muted">
+
+                                    @porcentaje.ToString("N1", cultura)%
+
+                                </small>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    @* Indicadores comerciales *@
+    <section class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-label">
+                        Valor completado de hoy
+                    </div>
+
+                    <div class="sn-commercial-value">
+
+                        @Model.IngresosHoy.ToString("C2", cultura)
+
+                    </div>
+
+                    <small class="text-muted">
+                        Importe estimado en MXN
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-label">
+                        Tasa histórica de finalización
+                    </div>
+
+                    <div class="sn-commercial-value sn-text-success">
+
+                        @Model.PorcentajeCompletadas.ToString("N1", cultura)%
+
+                    </div>
+
+                    <small class="text-muted">
+                        @Model.CitasCompletadas de @Model.TotalCitas citas
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-label">
+                        Tasa histórica de cancelación
+                    </div>
+
+                    <div class="sn-commercial-value sn-text-danger">
+
+                        @Model.PorcentajeCanceladas.ToString("N1", cultura)%
+
+                    </div>
+
+                    <small class="text-muted">
+                        @Model.CitasCanceladas de @Model.TotalCitas citas
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    @* Servicios populares y próximas reservaciones *@
+    <section class="row g-3 mb-4">
+
+        <div class="col-xl-5">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-section-header">
+
+                        <div>
+
+                            <h5>Servicios populares</h5>
+
+                            <p class="text-muted">
+                                Los cinco más solicitados.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-trophy"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    @if (Model.ServiciosPopulares.Any())
+                    {
+                        @foreach (var servicio in Model.ServiciosPopulares)
+                        {
+                            var porcentaje = maximoServicios > 0
+                                ? (decimal)servicio.TotalCitas /
+                                    maximoServicios * 100
+                                : 0m;
+
+                            var ancho = porcentaje.ToString(
+                                "0.##",
+                                CultureInfo.InvariantCulture);
+
+                            <div class="sn-service-ranking">
+
+                                <div class="d-flex
+                                    justify-content-between
+                                    align-items-center gap-2">
+
+                                    <span>
+                                        @servicio.NombreServicio
+                                    </span>
+
+                                    <strong>
+                                        @servicio.TotalCitas
+                                    </strong>
+
+                                </div>
+
+                                <div class="sn-ranking-track">
+
+                                    <div class="sn-ranking-bar"
+                                         style="width: @(ancho)%;">
+                                    </div>
+
+                                </div>
+
+                                <small class="text-muted">
+
+                                    Valor completado:
+
+                                    @servicio.IngresosGenerados.ToString(
+                                        "C2", cultura)
+
+                                </small>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="sn-empty-state">
+
+                            <i class="bi bi-bar-chart"
+                               aria-hidden="true"></i>
+
+                            <p>
+                                Todavía no hay información
+                                suficiente.
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Próximas citas *@
+        <div class="col-xl-7">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-section-header">
+
+                        <div>
+
+                            <h5>Próximas reservaciones</h5>
+
+                            <p class="text-muted">
+                                Agenda de próximas citas.
+                            </p>
+
+                        </div>
+
+                        <a asp-controller="Citas"
+                           asp-action="Index"
+                           class="sn-icon-link"
+                           aria-label="Consultar todas las citas">
+
+                            <i class="bi bi-arrow-up-right"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </div>
+
+                    @if (Model.ProximasCitas.Any())
+                    {
+                        @foreach (var cita in Model.ProximasCitas)
+                        {
+                            var nombreCliente = cita.Cliente != null
+                                ? cita.Cliente.Nombre + " " +
+                                  cita.Cliente.Apellidos
+                                : "Cliente no disponible";
+
+                            var nombreBarbero = cita.Barbero != null
+                                ? cita.Barbero.Nombre + " " +
+                                  cita.Barbero.Apellidos
+                                : "Barbero no disponible";
+
+                            <a asp-controller="Citas"
+                               asp-action="Details"
+                               asp-route-id="@cita.IdCita"
+                               class="sn-appointment">
+
+                                <div class="sn-appointment-icon">
+
+                                    <i class="bi bi-person"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="sn-appointment-info">
+
+                                    <strong>
+                                        @nombreCliente
+                                    </strong>
+
+                                    <span>
+                                        @cita.Servicio?.Nombre
+                                    </span>
+
+                                    <small>
+                                        @nombreBarbero
+                                    </small>
+
+                                    <small>
+
+                                        <i class="bi bi-clock"
+                                           aria-hidden="true"></i>
+
+                                        @cita.FechaHora.ToString(
+                                            "dd/MM/yyyy HH:mm")
+
+                                    </small>
+
+                                </div>
+
+                                <div class="sn-appointment-price">
+
+                                    <strong>
+
+                                        @cita.PrecioAcordado.ToString(
+                                            "C2", cultura)
+
+                                    </strong>
+
+                                    <span class="sn-appointment-status">
+
+                                        @cita.Estado
+
+                                    </span>
+
+                                </div>
+
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <div class="sn-empty-state">
+
+                            <i class="bi bi-calendar2-event"
+                               aria-hidden="true"></i>
+
+                            <p>
+                                No tienes próximas reservaciones.
+                            </p>
+
+                        </div>
+                    }
+
+                    <a asp-controller="Citas"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary w-100 mt-3">
+
+                        Ver todas las citas
+
+                        <i class="bi bi-arrow-right ms-2"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <p class="text-muted small">
+
+        <i class="bi bi-info-circle me-1"
+           aria-hidden="true"></i>
+
+        Los indicadores comerciales representan el importe
+        de las citas completadas, según su fecha programada.
+        No constituyen un registro de pagos recibidos.
+
+    </p>
+
 </div>
+
+@* Datos para las gráficas *@
+<script type="application/json" id="dashboard-data">
+    @Html.Raw(JsonSerializer.Serialize(datosGraficas))
+</script>
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.6.1/dist/chart.umd.min.js">
+    </script>
+
+    <script src="~/js/dashboard.js"
+            asp-append-version="true">
+    </script>
+}

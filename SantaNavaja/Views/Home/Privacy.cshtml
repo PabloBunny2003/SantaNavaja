@@ -1,6 +1,248 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Privacidad";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="sn-dashboard">
+
+    <section class="mb-4">
+
+        <div class="sn-eyebrow">
+            Información del sistema
+        </div>
+
+        <h1 class="mt-2">
+            Privacidad y datos
+        </h1>
+
+        <p class="text-muted">
+
+            Conoce cómo SantaNavaja utiliza
+            la información registrada.
+
+        </p>
+
+    </section>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-database"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Información registrada</h5>
+
+                    <p class="text-muted">
+
+                        SantaNavaja administra información
+                        relacionada con clientes, barberos,
+                        servicios y reservaciones.
+
+                    </p>
+
+                    <ul class="text-muted mb-0">
+
+                        <li>Datos de identificación.</li>
+                        <li>Información de contacto.</li>
+                        <li>Servicios y precios acordados.</li>
+                        <li>Fechas y horarios de reservación.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-clipboard-data"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Finalidad de la información</h5>
+
+                    <p class="text-muted mb-0">
+
+                        La información registrada permite
+                        administrar los catálogos, organizar
+                        las reservaciones, consultar el
+                        historial de servicios y generar
+                        indicadores administrativos.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-server"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Almacenamiento de datos</h5>
+
+                    <p class="text-muted mb-0">
+
+                        La aplicación utiliza SQL Server
+                        como sistema gestor de bases de datos
+                        y Entity Framework Core para acceder
+                        a los registros mediante el patrón
+                        Code First.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-shield-check"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Integridad de la información</h5>
+
+                    <p class="text-muted mb-0">
+
+                        El sistema incorpora validaciones,
+                        restricciones referenciales y
+                        controles de disponibilidad para
+                        mantener la consistencia de los
+                        registros administrativos.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-globe"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Recursos externos</h5>
+
+                    <p class="text-muted mb-0">
+
+                        La interfaz utiliza recursos externos
+                        para cargar tipografías, iconos y
+                        bibliotecas de visualización.
+
+                        Estas solicitudes pueden comunicar
+                        información técnica del navegador
+                        a sus proveedores.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <div class="sn-kpi-icon mb-3">
+
+                        <i class="bi bi-mortarboard"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h5>Alcance académico</h5>
+
+                    <p class="text-muted mb-0">
+
+                        SantaNavaja es un proyecto académico
+                        orientado al desarrollo de aplicaciones
+                        web, bases de datos relacionales y
+                        operaciones CRUD.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-warning mt-4">
+
+        <i class="bi bi-info-circle me-2"
+           aria-hidden="true"></i>
+
+        Esta versión tiene fines demostrativos.
+        Se recomienda utilizar exclusivamente datos
+        ficticios durante las pruebas, ya que todavía
+        no incorpora autenticación ni autorización
+        de usuarios.
+
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary">
+
+        <i class="bi bi-arrow-left me-2"
+           aria-hidden="true"></i>
+
+        Volver al inicio
+
+    </a>
+
+</div>
