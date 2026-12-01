@@ -1,5 +1,31 @@
-﻿<!DOCTYPE html>
-<html lang="es-MX">
+﻿@{
+    var controladorActual =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var accionActual =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    var menu = new[]
+    {
+        (Controller: "Home", Action: "Index",
+         Name: "Inicio", Icon: "bi-grid-1x2"),
+
+        (Controller: "Clientes", Action: "Index",
+         Name: "Clientes", Icon: "bi-people"),
+
+        (Controller: "Barberos", Action: "Index",
+         Name: "Barberos", Icon: "bi-scissors"),
+
+        (Controller: "Servicios", Action: "Index",
+         Name: "Servicios", Icon: "bi-list-check"),
+
+        (Controller: "Citas", Action: "Index",
+         Name: "Citas", Icon: "bi-calendar-event")
+    };
+}
+
+<!DOCTYPE html>
+<html lang="es-MX" data-bs-theme="dark">
 
 <head>
 
@@ -8,13 +34,35 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - SantaNavaja</title>
+    <link rel="icon"
+      type="image/svg+xml"
+      href="~/img/favicon.svg"
+      asp-append-version="true" />  
+
+    <title>@ViewData["Title"] | SantaNavaja</title>
 
     <script type="importmap"></script>
 
+    @* Tipografías *@
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet" />
+
+    @* Bootstrap *@
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
+    @* Bootstrap Icons *@
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    @* Estilos personalizados *@
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
@@ -27,146 +75,212 @@
 
 <body>
 
-    @* Encabezado y navegación principal *@
-    <header>
+    <a href="#contenidoPrincipal"
+       class="visually-hidden-focusable">
+        Saltar al contenido principal
+    </a>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <div class="sn-app">
 
-            <div class="container-fluid">
+        @* Barra lateral responsive *@
+        <aside class="offcanvas-lg offcanvas-start sn-sidebar"
+               tabindex="-1"
+               id="sidebar"
+               aria-labelledby="sidebarTitle">
 
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
+            @* Encabezado para dispositivos móviles *@
+            <div class="offcanvas-header">
+
+                <h5 class="sn-brand-name"
+                    id="sidebarTitle">
                     SantaNavaja
-                </a>
+                </h5>
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Alternar navegación">
-
-                    <span class="navbar-toggler-icon"></span>
-
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="offcanvas"
+                        data-bs-target="#sidebar"
+                        aria-label="Cerrar menú">
                 </button>
 
-                <div id="navbarSupportedContent"
-                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+            </div>
 
-                    <ul class="navbar-nav flex-grow-1">
+            <div class="offcanvas-body d-flex flex-column p-0">
 
-                        @* Inicio *@
-                        <li class="nav-item">
+                @* Identidad de marca *@
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="sn-brand">
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Inicio
-                            </a>
+                    <div class="sn-brand-icon">
+                        <i class="bi bi-scissors"
+                           aria-hidden="true"></i>
+                    </div>
 
-                        </li>
+                    <div>
 
-                        @* Módulo de Clientes *@
-                        <li class="nav-item">
+                        <div class="sn-brand-name">
+                            SantaNavaja
+                        </div>
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Clientes"
-                               asp-action="Index">
-                                Clientes
-                            </a>
+                        <div class="sn-brand-caption">
+                            Barber Management
+                        </div>
 
-                        </li>
+                    </div>
 
-                        @* Módulo de Barberos *@
-                        <li class="nav-item">
+                </a>
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Barberos"
-                               asp-action="Index">
-                                Barberos
-                            </a>
+                <div class="sn-sidebar-divider"></div>
 
-                        </li>
+                @* Navegación principal *@
+                <nav class="sn-navigation"
+                     aria-label="Navegación principal">
 
-                        @* Módulo de Servicios *@
-                        <li class="nav-item">
+                    <div class="sn-nav-label">
+                        Administración
+                    </div>
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Servicios"
-                               asp-action="Index">
-                                Servicios
-                            </a>
+                    @foreach (var item in menu)
+                    {
+                        bool activo =
+                            controladorActual == item.Controller &&
+                            (item.Controller != "Home" ||
+                             accionActual == item.Action);
 
-                        </li>
+                        <a asp-controller="@item.Controller"
+                           asp-action="@item.Action"
+                           class="sn-nav-link @(activo ? "active" : "")"
+                           aria-current="@(activo ? "page" : null)">
 
-                        @* Módulo de Citas *@
-                        <li class="nav-item">
+                            <i class="bi @item.Icon"
+                               aria-hidden="true"></i>
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Citas"
-                               asp-action="Index">
-                                Citas
-                            </a>
+                            <span>@item.Name</span>
 
-                        </li>
+                            @if (activo)
+                            {
+                                <i class="bi bi-chevron-right sn-nav-arrow"
+                                   aria-hidden="true"></i>
+                            }
 
-                        @* Política de privacidad *@
-                        <li class="nav-item">
+                        </a>
+                    }
 
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Privacidad
-                            </a>
+                    <div class="sn-sidebar-divider"></div>
 
-                        </li>
+                    <div class="sn-nav-label">
+                        Información
+                    </div>
 
-                    </ul>
+                    <a asp-controller="Home"
+                       asp-action="Privacy"
+                       class="sn-nav-link @(controladorActual == "Home" && accionActual == "Privacy" ? "active" : "")"
+                       aria-current="@(controladorActual == "Home" && accionActual == "Privacy" ? "page" : null)">
+
+                        <i class="bi bi-shield-check"
+                           aria-hidden="true"></i>
+
+                        <span>Privacidad</span>
+
+                    </a>
+
+                </nav>
+
+                @* Información inferior *@
+                <div class="sn-sidebar-footer">
+
+                    <div class="sn-version">
+
+                        <span class="sn-status-dot"></span>
+
+                        Versión 1.0
+
+                    </div>
+
+                    <small>
+                        Sistema administrativo
+                    </small>
 
                 </div>
 
             </div>
 
-        </nav>
+        </aside>
 
-    </header>
+        @* Contenedor principal *@
+        <div class="sn-main">
 
-    @* Contenido dinámico de las vistas *@
-    <div class="container">
+            @* Encabezado superior *@
+            <header class="sn-topbar">
 
-        <main role="main" class="pb-3">
+                <div class="d-flex align-items-center gap-3">
 
-            @RenderBody()
+                    <button type="button"
+                            class="btn sn-menu-button d-lg-none"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#sidebar"
+                            aria-controls="sidebar"
+                            aria-label="Abrir menú">
 
-        </main>
+                        <i class="bi bi-list"
+                           aria-hidden="true"></i>
 
-    </div>
+                    </button>
 
-    @* Pie de página *@
-    <footer class="border-top footer text-muted">
+                    <div>
 
-        <div class="container">
+                        <div class="sn-topbar-caption">
+                            Panel administrativo
+                        </div>
 
-            &copy; @DateTime.Now.Year - SantaNavaja -
+                        <div class="sn-topbar-title">
+                            @ViewData["Title"]
+                        </div>
 
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Privacidad
-            </a>
+                    </div>
+
+                </div>
+
+                <div class="sn-topbar-date d-none d-md-flex">
+
+                    <i class="bi bi-calendar3"
+                       aria-hidden="true"></i>
+
+                    @DateTime.Now.ToString("dd/MM/yyyy")
+
+                </div>
+
+            </header>
+
+            @* Renderizado de las vistas *@
+            <main id="contenidoPrincipal"
+                  class="sn-content"
+                  tabindex="-1">
+
+                @RenderBody()
+
+            </main>
+
+            @* Pie de página *@
+            <footer class="sn-footer">
+
+                <span>
+                    &copy; @DateTime.Now.Year SantaNavaja
+                </span>
+
+                <a asp-controller="Home"
+                   asp-action="Privacy">
+
+                    Privacidad
+
+                </a>
+
+            </footer>
 
         </div>
 
-    </footer>
+    </div>
 
     @* Bibliotecas JavaScript *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -174,8 +288,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="~/js/site.js"
-            asp-append-version="true">
-    </script>
+            asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 
