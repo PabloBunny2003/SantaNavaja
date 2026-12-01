@@ -1,0 +1,81 @@
+﻿# SantaNavaja — Diagrama entidad-relación
+
+## Modelo relacional
+
+Base de datos desarrollada mediante Entity Framework Core,
+utilizando el enfoque Code First y Microsoft SQL Server.
+
+```mermaid
+erDiagram
+
+    CLIENTES ||--o{ CITAS : realiza
+    BARBEROS ||--o{ CITAS : atiende
+    SERVICIOS ||--o{ CITAS : corresponde
+
+    CLIENTES {
+        int IdCliente PK
+        nvarchar(100) Nombre
+        nvarchar(100) Apellidos
+        varchar(15) Telefono
+        nvarchar(100) Correo "NULL"
+        datetime2 FechaRegistro
+    }
+
+    BARBEROS {
+        int IdBarbero PK
+        nvarchar(100) Nombre
+        nvarchar(100) Apellidos
+        nvarchar(100) Especialidad
+        varchar(15) Telefono
+        bit Activo
+        date FechaContratacion "NULL"
+    }
+
+    SERVICIOS {
+        int IdServicio PK
+        nvarchar(100) Nombre
+        nvarchar(250) Descripcion "NULL"
+        decimal Precio "10,2"
+        int DuracionMinutos
+        bit Activo
+    }
+
+    CITAS {
+        int IdCita PK
+        int IdCliente FK
+        int IdBarbero FK
+        int IdServicio FK
+        datetime2 FechaHora
+        nvarchar(20) Estado
+        nvarchar(250) Observaciones "NULL"
+        decimal PrecioAcordado "10,2"
+        int DuracionAcordada
+        datetime2 FechaRegistro
+    }
+```
+
+## Características de la base de datos
+
+- Motor: Microsoft SQL Server.
+- Base de datos: SantaNavajaDB.
+- Estrategia de persistencia: Code First.
+- ORM: Entity Framework Core.
+- Entidades: 4.
+- Columnas persistentes: 29.
+- Claves primarias: 4.
+- Claves foráneas: 3.
+- Relaciones uno a muchos: 3.
+- Restricciones CHECK: 5.
+- Eliminación referencial: NO_ACTION.
+
+## Integridad referencial
+
+Las citas requieren un cliente, un barbero y un servicio
+existentes. No se permite eliminar registros de los
+catálogos mientras estén referenciados por una cita.
+
+## Integridad comercial
+
+Cada cita conserva el precio y la duración acordados
+al seleccionar el servicio, evitando que las modificaciones
+posteriores del catálogo alteren la información histórica.
