@@ -24,11 +24,7 @@
                 <div asp-validation-summary="ModelOnly"
                      class="text-danger mb-3">
                 </div>
-
-                @* Identificador del barbero *@
                 <input type="hidden" asp-for="IdBarbero" />
-
-                @* Nombre *@
                 <div class="mb-3">
                     <label asp-for="Nombre"
                            class="form-label"></label>
@@ -39,8 +35,6 @@
                     <span asp-validation-for="Nombre"
                           class="text-danger"></span>
                 </div>
-
-                @* Apellidos *@
                 <div class="mb-3">
                     <label asp-for="Apellidos"
                            class="form-label"></label>
@@ -51,8 +45,6 @@
                     <span asp-validation-for="Apellidos"
                           class="text-danger"></span>
                 </div>
-
-                @* Especialidad *@
                 <div class="mb-3">
                     <label asp-for="Especialidad"
                            class="form-label"></label>
@@ -63,8 +55,6 @@
                     <span asp-validation-for="Especialidad"
                           class="text-danger"></span>
                 </div>
-
-                @* Teléfono *@
                 <div class="mb-3">
                     <label asp-for="Telefono"
                            class="form-label"></label>
@@ -76,8 +66,6 @@
                     <span asp-validation-for="Telefono"
                           class="text-danger"></span>
                 </div>
-
-                @* Fecha de contratación *@
                 <div class="mb-3">
                     <label asp-for="FechaContratacion"
                            class="form-label"></label>
@@ -93,8 +81,6 @@
                         Campo opcional.
                     </small>
                 </div>
-
-                @* Estado del barbero *@
                 <div class="card bg-light mb-3">
 
                     <div class="card-body">
@@ -129,8 +115,6 @@
                     </div>
 
                 </div>
-
-                @* Botones de administración *@
                 <div class="d-flex gap-2 mt-4">
 
                     <button type="submit"

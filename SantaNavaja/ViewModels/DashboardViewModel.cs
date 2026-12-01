@@ -1,12 +1,9 @@
-﻿using SantaNavaja.Models;
+using SantaNavaja.Models;
 
 namespace SantaNavaja.ViewModels
 {
     public class DashboardViewModel
     {
-        // ========================================
-        // INDICADORES DE CATÁLOGOS
-        // ========================================
 
         public int TotalClientes { get; set; }
 
@@ -17,10 +14,6 @@ namespace SantaNavaja.ViewModels
         public int TotalServicios { get; set; }
 
         public int ServiciosActivos { get; set; }
-
-        // ========================================
-        // INDICADORES DE RESERVACIONES
-        // ========================================
 
         public int TotalCitas { get; set; }
 
@@ -34,44 +27,24 @@ namespace SantaNavaja.ViewModels
 
         public int CitasCanceladas { get; set; }
 
-        // ========================================
-        // INDICADORES COMERCIALES
-        // ========================================
-
         public decimal IngresosHoy { get; set; }
 
         public decimal IngresosMes { get; set; }
 
         public decimal TicketPromedio { get; set; }
 
-        // ========================================
-        // ACTIVIDAD DE LOS ÚLTIMOS 7 DÍAS
-        // ========================================
-
         public List<ActividadDiariaViewModel>
             ActividadSemanal
         { get; set; }
             = new List<ActividadDiariaViewModel>();
-
-        // ========================================
-        // SERVICIOS MÁS SOLICITADOS
-        // ========================================
 
         public List<ServicioPopularViewModel>
             ServiciosPopulares
         { get; set; }
             = new List<ServicioPopularViewModel>();
 
-        // ========================================
-        // PRÓXIMAS RESERVACIONES
-        // ========================================
-
         public List<Cita> ProximasCitas { get; set; }
             = new List<Cita>();
-
-        // ========================================
-        // INDICADORES CALCULADOS
-        // ========================================
 
         public decimal PorcentajeCompletadas =>
             TotalCitas == 0
@@ -88,10 +61,6 @@ namespace SantaNavaja.ViewModels
                     TotalCitas * 100, 2);
     }
 
-    // ========================================
-    // VIEWMODEL: ACTIVIDAD DIARIA
-    // ========================================
-
     public class ActividadDiariaViewModel
     {
         public DateTime Fecha { get; set; }
@@ -102,10 +71,6 @@ namespace SantaNavaja.ViewModels
 
         public decimal Ingresos { get; set; }
     }
-
-    // ========================================
-    // VIEWMODEL: SERVICIO POPULAR
-    // ========================================
 
     public class ServicioPopularViewModel
     {

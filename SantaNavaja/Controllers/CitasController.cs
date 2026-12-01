@@ -26,12 +26,6 @@ namespace SantaNavaja.Controllers
         {
             _context = context;
         }
-
-        // ========================================
-        // READ: LISTADO, BÚSQUEDA Y FILTROS
-        // ========================================
-
-        // GET: Citas
         public async Task<IActionResult> Index(
             string? buscar,
             string? estado,
@@ -39,8 +33,6 @@ namespace SantaNavaja.Controllers
             int? idBarbero)
         {
             var citas = ConsultarCitas();
-
-            // Buscar por cliente, barbero o servicio
             if (!string.IsNullOrWhiteSpace(buscar))
             {
                 buscar = buscar.Trim();
@@ -57,8 +49,6 @@ namespace SantaNavaja.Controllers
                     (c.Servicio != null &&
                          c.Servicio.Nombre.Contains(buscar)));
             }
-
-            // Filtrar por estado
             if (estado != null &&
                 EstadosPermitidos.Contains(estado))
             {
@@ -68,8 +58,6 @@ namespace SantaNavaja.Controllers
             {
                 estado = "todos";
             }
-
-            // Filtrar por fecha
             if (fecha.HasValue)
             {
                 var dia = fecha.Value.Date;
@@ -77,23 +65,17 @@ namespace SantaNavaja.Controllers
                 citas = citas.Where(c =>
                     c.FechaHora.Date == dia);
             }
-
-            // Filtrar por barbero
             if (idBarbero.HasValue && idBarbero.Value > 0)
             {
                 citas = citas.Where(c =>
                     c.IdBarbero == idBarbero.Value);
             }
-
-            // Conservar filtros
             ViewData["Buscar"] = buscar;
             ViewData["Estado"] = estado;
             ViewData["Fecha"] =
                 fecha?.ToString("yyyy-MM-dd");
 
             ViewData["IdBarbero"] = idBarbero;
-
-            // Indicadores generales
             var conteos = await _context.Citas
                 .GroupBy(c => c.Estado)
                 .Select(g => new
@@ -119,8 +101,6 @@ namespace SantaNavaja.Controllers
 
             ViewData["CitasCanceladas"] =
                 conteos.GetValueOrDefault("Cancelada");
-
-            // Lista de barberos para el filtro
             var barberos = await _context.Barberos
                 .AsNoTracking()
                 .OrderBy(b => b.Apellidos)
@@ -144,12 +124,6 @@ namespace SantaNavaja.Controllers
                 .ThenByDescending(c => c.IdCita)
                 .ToListAsync());
         }
-
-        // ========================================
-        // READ: DETALLES DE LA CITA
-        // ========================================
-
-        // GET: Citas/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -167,12 +141,6 @@ namespace SantaNavaja.Controllers
 
             return View(cita);
         }
-
-        // ========================================
-        // CREATE: REGISTRAR CITA
-        // ========================================
-
-        // GET: Citas/Create
         public async Task<IActionResult> Create()
         {
             var modelo = new CitasViewModel
@@ -185,14 +153,11 @@ namespace SantaNavaja.Controllers
 
             return View(modelo);
         }
-
-        // POST: Citas/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
             CitasViewModel modelo)
         {
-            // Valores controlados por el servidor
             modelo.IdCita = 0;
             modelo.Estado = "Pendiente";
 
@@ -201,12 +166,6 @@ namespace SantaNavaja.Controllers
 
             return await GuardarCitaAsync(modelo, null);
         }
-
-        // ========================================
-        // UPDATE: EDITAR CITA
-        // ========================================
-
-        // GET: Citas/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -240,8 +199,6 @@ namespace SantaNavaja.Controllers
 
             return View(modelo);
         }
-
-        // POST: Citas/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -255,12 +212,6 @@ namespace SantaNavaja.Controllers
 
             return await GuardarCitaAsync(modelo, id);
         }
-
-        // ========================================
-        // DELETE: ELIMINAR CITA
-        // ========================================
-
-        // GET: Citas/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -278,8 +229,6 @@ namespace SantaNavaja.Controllers
 
             return View(cita);
         }
-
-        // POST: Citas/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(
@@ -310,10 +259,6 @@ namespace SantaNavaja.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // ========================================
-        // MÉTODO AUXILIAR: CONSULTAR RELACIONES
-        // ========================================
-
         private IQueryable<Cita> ConsultarCitas()
         {
             return _context.Citas
@@ -322,10 +267,6 @@ namespace SantaNavaja.Controllers
                 .Include(c => c.Barbero)
                 .Include(c => c.Servicio);
         }
-
-        // ========================================
-        // MÉTODO AUXILIAR: GUARDAR CITA
-        // ========================================
 
         private async Task<IActionResult> GuardarCitaAsync(
             CitasViewModel modelo,
@@ -337,8 +278,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // La validación y el guardado se ejecutan
-                // dentro de la misma transacción.
                 await using var transaccion =
                     await _context.Database
                         .BeginTransactionAsync(
@@ -374,9 +313,6 @@ namespace SantaNavaja.Controllers
                         return RedirectToAction(nameof(Index));
                     }
                 }
-
-                // No se confirmará la transacción si
-                // alguna validación no se cumple.
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -400,9 +336,6 @@ namespace SantaNavaja.Controllers
                     "Se produjo un conflicto de acceso simultáneo. " +
                     "Intenta guardar la cita nuevamente.");
             }
-
-            // Recuperar datos después de finalizar
-            // o revertir la transacción.
             _context.ChangeTracker.Clear();
 
             Cita? citaActual = null;
@@ -419,16 +352,10 @@ namespace SantaNavaja.Controllers
                     return NotFound();
                 }
             }
-
-            // Reconstruir listas si existe algún error
             await CargarListasAsync(modelo, citaActual);
 
             return View(vista, modelo);
         }
-
-        // ========================================
-        // MÉTODO AUXILIAR: REGLAS DE NEGOCIO
-        // ========================================
 
         private async Task ValidarYGuardarAsync(
             CitasViewModel modelo,
@@ -458,10 +385,6 @@ namespace SantaNavaja.Controllers
                 citaExistente == null ||
                 citaExistente.IdCliente != modelo.IdCliente;
 
-            // ====================================
-            // Validar transición de estado
-            // ====================================
-
             if (citaExistente != null)
             {
                 if (!EstadosDisponibles(citaExistente.Estado)
@@ -486,10 +409,6 @@ namespace SantaNavaja.Controllers
                 }
             }
 
-            // ====================================
-            // Validar fecha y hora
-            // ====================================
-
             if (cambioAgenda && inicio < DateTime.Now)
             {
                 ModelState.AddModelError(
@@ -497,10 +416,6 @@ namespace SantaNavaja.Controllers
                     "La fecha y hora deben ser futuras " +
                     "para una nueva cita o reprogramación.");
             }
-
-            // ====================================
-            // Validar cliente
-            // ====================================
 
             bool clienteValido = await _context.Clientes
                 .AnyAsync(c =>
@@ -512,10 +427,6 @@ namespace SantaNavaja.Controllers
                     nameof(modelo.IdCliente),
                     "El cliente seleccionado no existe.");
             }
-
-            // ====================================
-            // Validar barbero
-            // ====================================
 
             bool barberoValido = await _context.Barberos
                 .AnyAsync(b =>
@@ -529,10 +440,6 @@ namespace SantaNavaja.Controllers
                     "El barbero no existe o no está activo " +
                     "para esta reservación.");
             }
-
-            // ====================================
-            // Validar servicio
-            // ====================================
 
             var servicio = await _context.Servicios
                 .AsNoTracking()
@@ -551,10 +458,6 @@ namespace SantaNavaja.Controllers
             {
                 return;
             }
-
-            // ====================================
-            // Asignar valores comerciales
-            // ====================================
 
             bool cambioServicio =
                 citaExistente == null ||
@@ -577,8 +480,6 @@ namespace SantaNavaja.Controllers
 
                 return;
             }
-
-            // Evitar desbordamientos al calcular el horario
             if (inicio > DateTime.MaxValue.AddMinutes(-duracion))
             {
                 ModelState.AddModelError(
@@ -589,9 +490,6 @@ namespace SantaNavaja.Controllers
             }
 
             DateTime fin = inicio.AddMinutes(duracion);
-            // ====================================
-            // Validar finalización temporal
-            // ====================================
 
             if (citaExistente != null &&
                 citaExistente.Estado == "Confirmada" &&
@@ -606,10 +504,6 @@ namespace SantaNavaja.Controllers
 
                 return;
             }
-
-            // ====================================
-            // Validar disponibilidad del barbero
-            // ====================================
 
             if (cambioAgenda &&
                 modelo.Estado != "Cancelada")
@@ -631,10 +525,6 @@ namespace SantaNavaja.Controllers
                 }
             }
 
-            // ====================================
-            // Mapear ViewModel a la entidad
-            // ====================================
-
             var cita = citaExistente ?? new Cita();
 
             cita.IdCliente = modelo.IdCliente;
@@ -652,15 +542,8 @@ namespace SantaNavaja.Controllers
                 _context.Citas.Add(cita);
             }
 
-            // FechaRegistro se genera en SQL Server
-            // y se conserva al editar.
-
             await _context.SaveChangesAsync();
         }
-
-        // ========================================
-        // MÉTODO AUXILIAR: CONFLICTOS DE HORARIO
-        // ========================================
 
         private async Task<bool> ExisteConflictoAsync(
             int idBarbero,
@@ -676,10 +559,6 @@ namespace SantaNavaja.Controllers
                 c.FechaHora.AddMinutes(
                     c.DuracionAcordada) > inicio);
         }
-
-        // ========================================
-        // MÉTODO AUXILIAR: ESTADOS DE LA CITA
-        // ========================================
 
         private static bool EsEstadoFinal(string estado)
         {
@@ -719,10 +598,6 @@ namespace SantaNavaja.Controllers
             };
         }
 
-        // ========================================
-        // MÉTODO AUXILIAR: LISTAS DESPLEGABLES
-        // ========================================
-
         private async Task CargarListasAsync(
             CitasViewModel modelo,
             Cita? citaExistente = null)
@@ -735,8 +610,6 @@ namespace SantaNavaja.Controllers
 
             var cultura =
                 CultureInfo.GetCultureInfo("es-MX");
-
-            // Clientes
             var clientes = await _context.Clientes
                 .AsNoTracking()
                 .OrderBy(c => c.Apellidos)
@@ -749,8 +622,6 @@ namespace SantaNavaja.Controllers
                     Value = c.IdCliente.ToString(),
                     Text = c.Nombre + " " + c.Apellidos
                 }).ToList();
-
-            // Barberos activos y barbero actual
             var barberos = await _context.Barberos
                 .AsNoTracking()
                 .Where(b =>
@@ -767,8 +638,6 @@ namespace SantaNavaja.Controllers
                     Text = b.Nombre + " " + b.Apellidos +
                         (b.Activo ? "" : " (Inactivo)")
                 }).ToList();
-
-            // Servicios activos y servicio actual
             var servicios = await _context.Servicios
                 .AsNoTracking()
                 .Where(s =>
@@ -802,8 +671,6 @@ namespace SantaNavaja.Controllers
                         (s.Activo ? "" : " (Inactivo)")
                 };
             }).ToList();
-
-            // Estados permitidos
             var estados = citaExistente == null
                 ? new[] { "Pendiente" }
                 : EstadosDisponibles(citaExistente.Estado);
@@ -814,8 +681,6 @@ namespace SantaNavaja.Controllers
                     Value = e,
                     Text = e
                 }).ToList();
-
-            // Recuperar precio y duración para la vista
             if (citaExistente != null &&
                 citaExistente.IdServicio == modelo.IdServicio)
             {

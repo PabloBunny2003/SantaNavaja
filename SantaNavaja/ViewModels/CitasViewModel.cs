@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -7,15 +7,8 @@ namespace SantaNavaja.ViewModels
 {
     public class CitasViewModel
     {
-        // ========================================
-        // IDENTIFICADOR
-        // ========================================
 
         public int IdCita { get; set; }
-
-        // ========================================
-        // RELACIONES
-        // ========================================
 
         [Range(1, int.MaxValue,
             ErrorMessage = "Selecciona un cliente.")]
@@ -31,10 +24,6 @@ namespace SantaNavaja.ViewModels
             ErrorMessage = "Selecciona un servicio.")]
         [Display(Name = "Servicio")]
         public int IdServicio { get; set; }
-
-        // ========================================
-        // INFORMACIÓN DE LA RESERVACIÓN
-        // ========================================
 
         [Required(ErrorMessage =
             "Selecciona la fecha y hora de la cita.")]
@@ -56,10 +45,6 @@ namespace SantaNavaja.ViewModels
         [Display(Name = "Observaciones")]
         public string? Observaciones { get; set; }
 
-        // ========================================
-        // INFORMACIÓN COMERCIAL DE SOLO LECTURA
-        // ========================================
-
         [BindNever]
         [ValidateNever]
         [Display(Name = "Precio acordado (MXN)")]
@@ -69,10 +54,6 @@ namespace SantaNavaja.ViewModels
         [ValidateNever]
         [Display(Name = "Duración acordada en minutos")]
         public int DuracionAcordada { get; set; }
-
-        // ========================================
-        // LISTAS DESPLEGABLES
-        // ========================================
 
         [BindNever]
         [ValidateNever]

@@ -21,8 +21,6 @@
         </div>
 
         <div class="row g-4">
-
-            @* Formulario de reservación *@
             <div class="col-lg-7">
 
                 <div class="card shadow-sm">
@@ -32,8 +30,6 @@
                     </div>
 
                     <div class="card-body">
-
-                        @* Selección del cliente *@
                         <div class="mb-3">
 
                             <label asp-for="IdCliente"
@@ -53,8 +49,6 @@
                                   class="text-danger"></span>
 
                         </div>
-
-                        @* Selección del barbero *@
                         <div class="mb-3">
 
                             <label asp-for="IdBarbero"
@@ -78,8 +72,6 @@
                             </small>
 
                         </div>
-
-                        @* Selección del servicio *@
                         <div class="mb-3">
 
                             <label asp-for="IdServicio"
@@ -103,8 +95,6 @@
                             </small>
 
                         </div>
-
-                        @* Fecha y hora de la cita *@
                         <div class="mb-3">
 
                             <label asp-for="FechaHora"
@@ -123,8 +113,6 @@
                             </small>
 
                         </div>
-
-                        @* Observaciones *@
                         <div class="mb-3">
 
                             <label asp-for="Observaciones"
@@ -150,8 +138,6 @@
                 </div>
 
             </div>
-
-            @* Resumen de la reservación *@
             <div class="col-lg-5">
 
                 <div class="card shadow-sm">
@@ -224,8 +210,6 @@
                     </div>
 
                 </div>
-
-                @* Información sobre disponibilidad *@
                 <div class="alert alert-warning mt-3">
 
                     El sistema verificará que el barbero
@@ -237,8 +221,6 @@
             </div>
 
         </div>
-
-        @* Botones de administración *@
         <div class="d-flex flex-wrap gap-2 mt-4">
 
             <button type="submit"

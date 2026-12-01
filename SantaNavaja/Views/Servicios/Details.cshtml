@@ -29,22 +29,16 @@
             </h4>
 
             <dl class="row">
-
-                @* Identificador *@
                 <dt class="col-sm-4">Identificador</dt>
 
                 <dd class="col-sm-8">
                     @Model.IdServicio
                 </dd>
-
-                @* Nombre *@
                 <dt class="col-sm-4">Nombre</dt>
 
                 <dd class="col-sm-8">
                     @Model.Nombre
                 </dd>
-
-                @* Descripción *@
                 <dt class="col-sm-4">Descripción</dt>
 
                 <dd class="col-sm-8">
@@ -52,22 +46,16 @@
                         ? "Sin descripción"
                         : Model.Descripcion)
                 </dd>
-
-                @* Precio *@
                 <dt class="col-sm-4">Precio</dt>
 
                 <dd class="col-sm-8 fw-semibold">
                     @Model.Precio.ToString("C2", cultura) MXN
                 </dd>
-
-                @* Duración *@
                 <dt class="col-sm-4">Duración</dt>
 
                 <dd class="col-sm-8">
                     @Model.DuracionMinutos minutos
                 </dd>
-
-                @* Estado *@
                 <dt class="col-sm-4">Estado</dt>
 
                 <dd class="col-sm-8">
@@ -88,8 +76,6 @@
                 </dd>
 
             </dl>
-
-            @* Información de disponibilidad *@
             @if (Model.Activo)
             {
                 <div class="alert alert-success mb-0">
@@ -110,8 +96,6 @@
             }
 
         </div>
-
-        @* Botones de administración *@
         <div class="card-footer">
 
             <div class="d-flex flex-wrap gap-2">

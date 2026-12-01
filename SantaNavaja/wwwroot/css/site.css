@@ -1,7 +1,4 @@
-/* =========================================
-   SANTANAVAJA
-   Sistema de diseño global
-   ========================================= */
+
 
 :root {
     --sn-background: #101010;
@@ -24,9 +21,7 @@
     --bs-body-font-family: 'Inter', Arial, sans-serif;
 }
 
-/* =========================================
-   ESTILOS BASE
-   ========================================= */
+
 
 html {
     min-height: 100%;
@@ -62,9 +57,7 @@ hr {
     outline-offset: 3px;
 }
 
-/* =========================================
-   ESTRUCTURA PRINCIPAL
-   ========================================= */
+
 
 .sn-app {
     display: flex;
@@ -92,9 +85,7 @@ hr {
         padding-right: 0;
     }
 
-/* =========================================
-   BARRA LATERAL
-   ========================================= */
+
 
 .sn-sidebar {
     --bs-offcanvas-width: var(--sn-sidebar-width);
@@ -156,9 +147,7 @@ hr {
     background: var(--sn-border);
 }
 
-/* =========================================
-   NAVEGACIÓN
-   ========================================= */
+
 
 .sn-navigation {
     padding: 16px 12px;
@@ -207,9 +196,7 @@ hr {
     font-size: 12px !important;
 }
 
-/* =========================================
-   INFORMACIÓN INFERIOR
-   ========================================= */
+
 
 .sn-sidebar-footer {
     margin-top: auto;
@@ -235,9 +222,7 @@ hr {
     background: var(--sn-gold);
 }
 
-/* =========================================
-   ENCABEZADO SUPERIOR
-   ========================================= */
+
 
 .sn-topbar {
     display: flex;
@@ -281,9 +266,7 @@ hr {
     font-size: 22px;
 }
 
-/* =========================================
-   TARJETAS
-   ========================================= */
+
 
 .card {
     --bs-card-bg: var(--sn-surface);
@@ -314,9 +297,7 @@ hr {
     color: var(--sn-muted) !important;
 }
 
-/* =========================================
-   BOTONES PRINCIPALES
-   ========================================= */
+
 
 .btn {
     border-radius: 8px;
@@ -346,9 +327,7 @@ hr {
     --bs-btn-hover-border-color: var(--sn-gold);
 }
 
-/* =========================================
-   FORMULARIOS
-   ========================================= */
+
 
 .form-label {
     margin-bottom: 8px;
@@ -394,9 +373,7 @@ hr {
     border-color: #967744;
 }
 
-/* =========================================
-   TABLAS
-   ========================================= */
+
 
 .table-responsive {
     border: 1px solid var(--sn-border);
@@ -430,9 +407,7 @@ hr {
         padding: 15px;
     }
 
-/* =========================================
-   PIE DE PÁGINA
-   ========================================= */
+
 
 .sn-footer {
     display: flex;
@@ -453,9 +428,7 @@ hr {
             color: var(--sn-gold-light);
         }
 
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
+
 
 @media (min-width: 992px) {
 
@@ -527,16 +500,14 @@ hr {
     }
 }
 
-/* =========================================
-   SANTANAVAJA - DASHBOARD ADMINISTRATIVO
-   ========================================= */
+
 
 .sn-dashboard {
     max-width: 1600px;
     margin: 0 auto;
 }
 
-/* Encabezado */
+
 
 .sn-dashboard-header {
     display: flex;
@@ -559,7 +530,7 @@ hr {
     letter-spacing: 2px;
 }
 
-/* Tarjetas KPI */
+
 
 .sn-kpi-card {
     transition: border-color .2s ease, transform .2s ease;
@@ -608,7 +579,7 @@ hr {
         color: var(--sn-gold-light);
     }
 
-/* Encabezados de sección */
+
 
 .sn-section-header {
     display: flex;
@@ -633,7 +604,7 @@ hr {
         color: var(--sn-gold);
     }
 
-/* Gráficas */
+
 
 .sn-chart-container {
     position: relative;
@@ -669,7 +640,7 @@ hr {
     flex-shrink: 0;
 }
 
-/* Indicadores comerciales */
+
 
 .sn-commercial-value {
     margin: 10px 0;
@@ -687,7 +658,7 @@ hr {
     color: var(--sn-danger);
 }
 
-/* Ranking de servicios */
+
 
 .sn-service-ranking {
     padding: 15px 0;
@@ -712,7 +683,7 @@ hr {
     background: linear-gradient( 90deg, #967744, var(--sn-gold-light) );
 }
 
-/* Próximas reservaciones */
+
 
 .sn-appointment {
     display: flex;
@@ -782,7 +753,7 @@ hr {
     color: var(--sn-muted);
 }
 
-/* Estados vacíos */
+
 
 .sn-empty-state {
     display: flex;
@@ -801,7 +772,7 @@ hr {
         font-size: 38px;
     }
 
-/* Adaptación a dispositivos móviles */
+
 
 @media (max-width: 575.98px) {
 

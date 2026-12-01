@@ -1,7 +1,4 @@
-﻿/* =========================================
-   SANTANAVAJA
-   Gráficas del panel administrativo
-   ========================================= */
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -35,10 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
             ? false
             : { duration: 600 };
 
-    // =====================================
-    // GRÁFICA DE ACTIVIDAD SEMANAL
-    // =====================================
-
+    // Las gráficas solo se muestran cuando la página incluye datos del panel.
     const actividadCanvas =
         document.getElementById("actividadChart");
 
@@ -139,10 +133,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     }
-
-    // =====================================
-    // GRÁFICA DE ESTADOS
-    // =====================================
 
     const estadosCanvas =
         document.getElementById("estadosChart");

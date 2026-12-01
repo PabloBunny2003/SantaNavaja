@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using SantaNavaja.Models;
 
 namespace SantaNavaja.Data
@@ -10,8 +10,6 @@ namespace SantaNavaja.Data
             : base(options)
         {
         }
-
-        // Entidades de la base de datos
         public DbSet<Cliente> Clientes { get; set; }
         public DbSet<Barbero> Barberos { get; set; }
         public DbSet<Servicio> Servicios { get; set; }
@@ -22,25 +20,14 @@ namespace SantaNavaja.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // =====================================
-            // CONFIGURACIÓN DE CLIENTES
-            // =====================================
-
+            // Los valores por defecto mantienen coherencia al crear registros desde cualquier parte de la aplicación.
             modelBuilder.Entity<Cliente>()
                 .Property(c => c.FechaRegistro)
                 .HasDefaultValueSql("SYSDATETIME()");
 
-            // =====================================
-            // CONFIGURACIÓN DE BARBEROS
-            // =====================================
-
             modelBuilder.Entity<Barbero>()
                 .Property(b => b.Activo)
                 .HasDefaultValue(true);
-
-            // =====================================
-            // CONFIGURACIÓN DE SERVICIOS
-            // =====================================
 
             modelBuilder.Entity<Servicio>()
                 .Property(s => s.Activo)
@@ -49,6 +36,7 @@ namespace SantaNavaja.Data
             modelBuilder.Entity<Servicio>()
                 .ToTable("Servicios", tabla =>
                 {
+                    // La base de datos también valida estos límites para evitar datos inválidos.
                     tabla.HasCheckConstraint(
                         "CK_Servicios_Precio",
                         "[Precio] >= 0");
@@ -57,10 +45,6 @@ namespace SantaNavaja.Data
                         "CK_Servicios_Duracion",
                         "[DuracionMinutos] > 0");
                 });
-
-            // =====================================
-            // CONFIGURACIÓN DE CITAS
-            // =====================================
 
             modelBuilder.Entity<Cita>()
                 .Property(c => c.FechaRegistro)
@@ -73,6 +57,7 @@ namespace SantaNavaja.Data
             modelBuilder.Entity<Cita>()
                 .ToTable("Citas", tabla =>
                 {
+                    // Solo se permiten estados definidos por el flujo de una cita.
                     tabla.HasCheckConstraint(
                         "CK_Citas_Estado",
                         "[Estado] IN ('Pendiente', 'Confirmada', " +
@@ -86,28 +71,18 @@ namespace SantaNavaja.Data
                         "CK_Citas_Duracion",
                         "[DuracionAcordada] > 0");
                 });
-
-            // =====================================
-            // RELACIONES ENTRE ENTIDADES
-            // =====================================
-
-            // Cliente - Citas
             modelBuilder.Entity<Cita>()
                 .HasOne(c => c.Cliente)
                 .WithMany(c => c.Citas)
                 .HasForeignKey(c => c.IdCliente)
                 .HasConstraintName("FK_Citas_Clientes")
                 .OnDelete(DeleteBehavior.Restrict);
-
-            // Barbero - Citas
             modelBuilder.Entity<Cita>()
                 .HasOne(c => c.Barbero)
                 .WithMany(b => b.Citas)
                 .HasForeignKey(c => c.IdBarbero)
                 .HasConstraintName("FK_Citas_Barberos")
                 .OnDelete(DeleteBehavior.Restrict);
-
-            // Servicio - Citas
             modelBuilder.Entity<Cita>()
                 .HasOne(c => c.Servicio)
                 .WithMany(s => s.Citas)
@@ -115,10 +90,7 @@ namespace SantaNavaja.Data
                 .HasConstraintName("FK_Citas_Servicios")
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // =====================================
-            // ÍNDICE PARA CONSULTAR LA AGENDA
-            // =====================================
-
+            // Evita búsquedas lentas al consultar la agenda de un barbero.
             modelBuilder.Entity<Cita>()
                 .HasIndex(c => new
                 {

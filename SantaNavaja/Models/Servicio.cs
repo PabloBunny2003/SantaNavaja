@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SantaNavaja.Models
@@ -30,8 +30,6 @@ namespace SantaNavaja.Models
 
         [Display(Name = "Servicio activo")]
         public bool Activo { get; set; } = true;
-
-        // Propiedad de navegación
         public ICollection<Cita> Citas { get; set; }
             = new List<Cita>();
     }

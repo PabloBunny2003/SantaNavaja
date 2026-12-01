@@ -15,8 +15,6 @@
     </p>
 
     <hr />
-
-    @* Advertencia de eliminación *@
     <div class="alert alert-danger" role="alert">
 
         <h5 class="alert-heading">
@@ -30,8 +28,6 @@
         </p>
 
     </div>
-
-    @* Alternativa a la eliminación *@
     <div class="alert alert-warning" role="alert">
 
         Si el servicio ya no forma parte del catálogo
@@ -53,22 +49,16 @@
             </h4>
 
             <dl class="row">
-
-                @* Identificador *@
                 <dt class="col-sm-4">Identificador</dt>
 
                 <dd class="col-sm-8">
                     @Model.IdServicio
                 </dd>
-
-                @* Nombre *@
                 <dt class="col-sm-4">Nombre</dt>
 
                 <dd class="col-sm-8">
                     @Model.Nombre
                 </dd>
-
-                @* Descripción *@
                 <dt class="col-sm-4">Descripción</dt>
 
                 <dd class="col-sm-8">
@@ -78,22 +68,16 @@
                         : Model.Descripcion)
 
                 </dd>
-
-                @* Precio *@
                 <dt class="col-sm-4">Precio</dt>
 
                 <dd class="col-sm-8 fw-semibold">
                     @Model.Precio.ToString("C2", cultura) MXN
                 </dd>
-
-                @* Duración *@
                 <dt class="col-sm-4">Duración</dt>
 
                 <dd class="col-sm-8">
                     @Model.DuracionMinutos minutos
                 </dd>
-
-                @* Estado *@
                 <dt class="col-sm-4">Estado</dt>
 
                 <dd class="col-sm-8">
@@ -116,8 +100,6 @@
             </dl>
 
         </div>
-
-        @* Formulario de eliminación *@
         <div class="card-footer">
 
             <form asp-action="Delete"

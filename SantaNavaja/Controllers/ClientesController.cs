@@ -8,25 +8,15 @@ namespace SantaNavaja.Controllers
     public class ClientesController : Controller
     {
         private readonly SantaNavajaContext _context;
-
-        // Inyección de dependencias
         public ClientesController(SantaNavajaContext context)
         {
             _context = context;
         }
-
-        // ========================================
-        // READ: LISTADO Y BÚSQUEDA DE CLIENTES
-        // ========================================
-
-        // GET: Clientes
         public async Task<IActionResult> Index(string? buscar)
         {
             var clientes = _context.Clientes
                 .AsNoTracking()
                 .AsQueryable();
-
-            // Filtrar clientes
             if (!string.IsNullOrWhiteSpace(buscar))
             {
                 buscar = buscar.Trim();
@@ -38,23 +28,13 @@ namespace SantaNavaja.Controllers
                     c.Telefono.Contains(buscar) ||
                     (c.Correo != null && c.Correo.Contains(buscar)));
             }
-
-            // Conservar el texto de búsqueda
             ViewData["Buscar"] = buscar;
-
-            // Ordenar alfabéticamente
             return View(await clientes
                 .OrderBy(c => c.Apellidos)
                 .ThenBy(c => c.Nombre)
                 .ThenBy(c => c.IdCliente)
                 .ToListAsync());
         }
-
-        // ========================================
-        // READ: DETALLES DEL CLIENTE
-        // ========================================
-
-        // GET: Clientes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -73,18 +53,10 @@ namespace SantaNavaja.Controllers
 
             return View(cliente);
         }
-
-        // ========================================
-        // CREATE: REGISTRAR CLIENTE
-        // ========================================
-
-        // GET: Clientes/Create
         public IActionResult Create()
         {
             return View();
         }
-
-        // POST: Clientes/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -98,7 +70,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // SQL Server genera el ID y la fecha de registro
                 _context.Clientes.Add(cliente);
 
                 await _context.SaveChangesAsync();
@@ -116,12 +87,6 @@ namespace SantaNavaja.Controllers
 
             return View(cliente);
         }
-
-        // ========================================
-        // UPDATE: EDITAR CLIENTE
-        // ========================================
-
-        // GET: Clientes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -140,8 +105,6 @@ namespace SantaNavaja.Controllers
 
             return View(cliente);
         }
-
-        // POST: Clientes/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -161,8 +124,6 @@ namespace SantaNavaja.Controllers
             {
                 return NotFound();
             }
-
-            // Conservar la fecha original para la vista
             cliente.FechaRegistro =
                 clienteExistente.FechaRegistro;
 
@@ -173,7 +134,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // Actualizar exclusivamente campos permitidos
                 clienteExistente.Nombre = cliente.Nombre;
                 clienteExistente.Apellidos = cliente.Apellidos;
                 clienteExistente.Telefono = cliente.Telefono;
@@ -204,12 +164,6 @@ namespace SantaNavaja.Controllers
 
             return View(cliente);
         }
-
-        // ========================================
-        // DELETE: ELIMINAR CLIENTE
-        // ========================================
-
-        // GET: Clientes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -228,8 +182,6 @@ namespace SantaNavaja.Controllers
 
             return View(cliente);
         }
-
-        // POST: Clientes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -240,8 +192,6 @@ namespace SantaNavaja.Controllers
             {
                 return NotFound();
             }
-
-            // Verificar si tiene citas asociadas
             bool tieneCitas = await _context.Citas
                 .AnyAsync(c => c.IdCliente == id);
 
@@ -270,10 +220,6 @@ namespace SantaNavaja.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
-        // ========================================
-        // MÉTODOS AUXILIARES
-        // ========================================
 
         private async Task<bool> ClienteExists(int id)
         {

@@ -13,8 +13,6 @@
 }
 
 <div class="container mt-4">
-
-    @* Encabezado del módulo *@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
         <div>
@@ -31,8 +29,6 @@
         </a>
 
     </div>
-
-    @* Notificaciones *@
     @if (TempData["Success"] is string mensajeExito)
     {
         <div class="alert alert-success alert-dismissible fade show"
@@ -64,8 +60,6 @@
 
         </div>
     }
-
-    @* Indicadores generales *@
     <div class="row row-cols-2 row-cols-lg-5 g-3 mb-4">
 
         <div class="col">
@@ -137,8 +131,6 @@
         </div>
 
     </div>
-
-    @* Buscador y filtros *@
     <div class="card shadow-sm mb-4">
 
         <div class="card-body">
@@ -146,8 +138,6 @@
             <form asp-action="Index" method="get">
 
                 <div class="row g-3">
-
-                    @* Buscador *@
                     <div class="col-md-6">
 
                         <label for="buscar" class="form-label">
@@ -162,8 +152,6 @@
                                placeholder="Cliente, barbero o servicio..." />
 
                     </div>
-
-                    @* Filtro por estado *@
                     <div class="col-md-6">
 
                         <label for="estado" class="form-label">
@@ -202,8 +190,6 @@
                         </select>
 
                     </div>
-
-                    @* Filtro por fecha *@
                     <div class="col-md-6">
 
                         <label for="fecha" class="form-label">
@@ -217,8 +203,6 @@
                                class="form-control" />
 
                     </div>
-
-                    @* Filtro por barbero *@
                     <div class="col-md-6">
 
                         <label for="idBarbero" class="form-label">
@@ -247,8 +231,6 @@
                         </select>
 
                     </div>
-
-                    @* Botones de búsqueda *@
                     <div class="col-12">
 
                         <div class="d-flex flex-wrap gap-2">
@@ -274,8 +256,6 @@
         </div>
 
     </div>
-
-    @* Contador de resultados *@
     <p class="text-muted">
 
         Reservaciones encontradas:
@@ -283,8 +263,6 @@
         <strong>@Model.Count()</strong>
 
     </p>
-
-    @* Tabla de reservaciones *@
     <div class="table-responsive">
 
         <table class="table table-hover align-middle">

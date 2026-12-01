@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SantaNavaja.Models
@@ -52,8 +52,6 @@ namespace SantaNavaja.Models
 
         [Display(Name = "Fecha de registro")]
         public DateTime FechaRegistro { get; set; }
-
-        // Propiedades de navegación
         public Cliente? Cliente { get; set; }
 
         public Barbero? Barbero { get; set; }

@@ -25,11 +25,7 @@
                 <div asp-validation-summary="ModelOnly"
                      class="text-danger mb-3">
                 </div>
-
-                @* Identificador del servicio *@
                 <input type="hidden" asp-for="IdServicio" />
-
-                @* Nombre del servicio *@
                 <div class="mb-3">
 
                     <label asp-for="Nombre"
@@ -42,8 +38,6 @@
                           class="text-danger"></span>
 
                 </div>
-
-                @* Descripción del servicio *@
                 <div class="mb-3">
 
                     <label asp-for="Descripcion"
@@ -64,8 +58,6 @@
                     </small>
 
                 </div>
-
-                @* Precio del servicio *@
                 <div class="mb-3">
 
                     <label asp-for="Precio"
@@ -92,8 +84,6 @@
                           class="text-danger"></span>
 
                 </div>
-
-                @* Duración del servicio *@
                 <div class="mb-3">
 
                     <label asp-for="DuracionMinutos"
@@ -119,8 +109,6 @@
                           class="text-danger"></span>
 
                 </div>
-
-                @* Disponibilidad del servicio *@
                 <div class="card bg-light mb-3">
 
                     <div class="card-body">
@@ -155,8 +143,6 @@
                     </div>
 
                 </div>
-
-                @* Advertencia sobre cambios comerciales *@
                 <div class="alert alert-info">
 
                     Los cambios de precio y duración
@@ -164,8 +150,6 @@
                     los valores acordados en las citas existentes.
 
                 </div>
-
-                @* Botones de administración *@
                 <div class="d-flex flex-wrap gap-2 mt-4">
 
                     <button type="submit"

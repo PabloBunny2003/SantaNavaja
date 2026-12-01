@@ -8,18 +8,10 @@ namespace SantaNavaja.Controllers
     public class ServiciosController : Controller
     {
         private readonly SantaNavajaContext _context;
-
-        // Inyección de dependencias
         public ServiciosController(SantaNavajaContext context)
         {
             _context = context;
         }
-
-        // ========================================
-        // READ: LISTADO, BÚSQUEDA Y FILTROS
-        // ========================================
-
-        // GET: Servicios
         public async Task<IActionResult> Index(
             string? buscar,
             string? estado)
@@ -27,8 +19,6 @@ namespace SantaNavaja.Controllers
             var servicios = _context.Servicios
                 .AsNoTracking()
                 .AsQueryable();
-
-            // Búsqueda por nombre o descripción
             if (!string.IsNullOrWhiteSpace(buscar))
             {
                 buscar = buscar.Trim();
@@ -38,8 +28,6 @@ namespace SantaNavaja.Controllers
                     (s.Descripcion != null &&
                      s.Descripcion.Contains(buscar)));
             }
-
-            // Filtrar por estado
             switch (estado)
             {
                 case "activos":
@@ -54,12 +42,8 @@ namespace SantaNavaja.Controllers
                     estado = "todos";
                     break;
             }
-
-            // Conservar filtros seleccionados
             ViewData["Buscar"] = buscar;
             ViewData["Estado"] = estado;
-
-            // Indicadores generales del catálogo
             ViewData["TotalServicios"] =
                 await _context.Servicios.CountAsync();
 
@@ -68,19 +52,11 @@ namespace SantaNavaja.Controllers
 
             ViewData["ServiciosInactivos"] =
                 await _context.Servicios.CountAsync(s => !s.Activo);
-
-            // Ordenar alfabéticamente
             return View(await servicios
                 .OrderBy(s => s.Nombre)
                 .ThenBy(s => s.IdServicio)
                 .ToListAsync());
         }
-
-        // ========================================
-        // READ: DETALLES DEL SERVICIO
-        // ========================================
-
-        // GET: Servicios/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -99,12 +75,6 @@ namespace SantaNavaja.Controllers
 
             return View(servicio);
         }
-
-        // ========================================
-        // CREATE: REGISTRAR SERVICIO
-        // ========================================
-
-        // GET: Servicios/Create
         public IActionResult Create()
         {
             return View(new Servicio
@@ -112,8 +82,6 @@ namespace SantaNavaja.Controllers
                 Activo = true
             });
         }
-
-        // POST: Servicios/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -127,7 +95,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // Los nuevos servicios estarán activos
                 servicio.Activo = true;
 
                 _context.Servicios.Add(servicio);
@@ -147,12 +114,6 @@ namespace SantaNavaja.Controllers
 
             return View(servicio);
         }
-
-        // ========================================
-        // UPDATE: EDITAR SERVICIO
-        // ========================================
-
-        // GET: Servicios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -171,8 +132,6 @@ namespace SantaNavaja.Controllers
 
             return View(servicio);
         }
-
-        // POST: Servicios/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -200,7 +159,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // Actualizar únicamente los campos permitidos
                 servicioExistente.Nombre =
                     servicio.Nombre;
 
@@ -241,12 +199,6 @@ namespace SantaNavaja.Controllers
 
             return View(servicio);
         }
-
-        // ========================================
-        // DELETE: ELIMINAR SERVICIO
-        // ========================================
-
-        // GET: Servicios/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -265,8 +217,6 @@ namespace SantaNavaja.Controllers
 
             return View(servicio);
         }
-
-        // POST: Servicios/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -278,8 +228,6 @@ namespace SantaNavaja.Controllers
             {
                 return NotFound();
             }
-
-            // Verificar citas asociadas
             bool tieneCitas = await _context.Citas
                 .AnyAsync(c => c.IdServicio == id);
 
@@ -309,10 +257,6 @@ namespace SantaNavaja.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
-        // ========================================
-        // MÉTODOS AUXILIARES
-        // ========================================
 
         private async Task<bool> ServicioExists(int id)
         {

@@ -16,13 +16,8 @@ namespace SantaNavaja.Controllers
             _context = context;
         }
 
-        // ========================================
-        // DASHBOARD ADMINISTRATIVO
-        // ========================================
-
         public async Task<IActionResult> Index()
         {
-            // Periodos de análisis
             var ahora = DateTime.Now;
 
             var hoy = ahora.Date;
@@ -39,10 +34,6 @@ namespace SantaNavaja.Controllers
 
             var modelo = new DashboardViewModel();
 
-            // ====================================
-            // INDICADORES DE CATÁLOGOS
-            // ====================================
-
             modelo.TotalClientes = await _context.Clientes
                 .CountAsync();
 
@@ -58,15 +49,7 @@ namespace SantaNavaja.Controllers
             modelo.ServiciosActivos = await _context.Servicios
                 .CountAsync(s => s.Activo);
 
-            // ====================================
-            // CONSULTA BASE DE RESERVACIONES
-            // ====================================
-
             var citas = _context.Citas.AsNoTracking();
-
-            // ====================================
-            // INDICADORES POR ESTADO
-            // ====================================
 
             var conteos = await citas
                 .GroupBy(c => c.Estado)
@@ -93,57 +76,35 @@ namespace SantaNavaja.Controllers
             modelo.CitasCanceladas =
                 conteos.GetValueOrDefault("Cancelada");
 
-            // ====================================
-            // CITAS DEL DÍA
-            // ====================================
-
             modelo.CitasHoy = await citas
                 .CountAsync(c =>
                     c.FechaHora >= hoy &&
                     c.FechaHora < manana &&
                     c.Estado != "Cancelada");
 
-            // ====================================
-            // INDICADORES COMERCIALES
-            // ====================================
-
             var citasCompletadas = citas
                 .Where(c => c.Estado == "Completada");
-
-            // Importe de servicios completados hoy
             modelo.IngresosHoy = await citasCompletadas
                 .Where(c =>
                     c.FechaHora >= hoy &&
                     c.FechaHora < manana)
                 .SumAsync(c => (decimal?)c.PrecioAcordado)
                 ?? 0m;
-
-            // Citas completadas del mes actual
             var citasCompletadasMes = citasCompletadas
                 .Where(c =>
                     c.FechaHora >= inicioMes &&
                     c.FechaHora < finMes);
-
-            // Importe mensual
             modelo.IngresosMes = await citasCompletadasMes
                 .SumAsync(c => (decimal?)c.PrecioAcordado)
                 ?? 0m;
-
-            // Cantidad de servicios completados
             var totalCompletadasMes =
                 await citasCompletadasMes.CountAsync();
-
-            // Ticket promedio mensual
             modelo.TicketPromedio =
                 totalCompletadasMes > 0
                     ? Math.Round(
                         modelo.IngresosMes /
                         totalCompletadasMes, 2)
                     : 0m;
-
-            // ====================================
-            // ACTIVIDAD DE LOS ÚLTIMOS 7 DÍAS
-            // ====================================
 
             var actividad = await citas
                 .Where(c =>
@@ -166,8 +127,6 @@ namespace SantaNavaja.Controllers
                             : 0m)
                 })
                 .ToListAsync();
-
-            // Incluir días sin actividad
             var actividadPorFecha = actividad
                 .ToDictionary(a => a.Fecha.Date);
 
@@ -188,10 +147,6 @@ namespace SantaNavaja.Controllers
                         };
                 })
                 .ToList();
-
-            // ====================================
-            // SERVICIOS MÁS SOLICITADOS
-            // ====================================
 
             modelo.ServiciosPopulares = await citas
                 .Where(c =>
@@ -222,10 +177,6 @@ namespace SantaNavaja.Controllers
                 .Take(5)
                 .ToListAsync();
 
-            // ====================================
-            // PRÓXIMAS RESERVACIONES
-            // ====================================
-
             modelo.ProximasCitas = await citas
                 .Include(c => c.Cliente)
                 .Include(c => c.Barbero)
@@ -238,23 +189,13 @@ namespace SantaNavaja.Controllers
                 .ThenBy(c => c.IdCita)
                 .Take(5)
                 .ToListAsync();
-
-            // Enviar información a la vista
             return View(modelo);
         }
-
-        // ========================================
-        // POLÍTICA DE PRIVACIDAD
-        // ========================================
 
         public IActionResult Privacy()
         {
             return View();
         }
-
-        // ========================================
-        // MANEJO DE ERRORES
-        // ========================================
 
         [ResponseCache(
             Duration = 0,

@@ -6,8 +6,6 @@
 }
 
 <div class="container mt-4">
-
-    @* Encabezado del módulo *@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
         <div>
@@ -23,8 +21,6 @@
         </a>
 
     </div>
-
-    @* Notificaciones *@
     @if (TempData["Success"] is string mensajeExito)
     {
         <div class="alert alert-success alert-dismissible fade show"
@@ -56,8 +52,6 @@
 
         </div>
     }
-
-    @* Indicadores del personal *@
     <div class="row g-3 mb-4">
 
         <div class="col-md-4">
@@ -109,8 +103,6 @@
         </div>
 
     </div>
-
-    @* Buscador y filtro por estado *@
     <form asp-action="Index" method="get" class="mb-4">
 
         <div class="row g-2">
@@ -172,14 +164,10 @@
         </div>
 
     </form>
-
-    @* Contador de resultados *@
     <p class="text-muted">
         Registros encontrados:
         <strong>@Model.Count()</strong>
     </p>
-
-    @* Tabla de barberos *@
     <div class="table-responsive">
 
         <table class="table table-hover align-middle">

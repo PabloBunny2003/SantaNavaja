@@ -8,18 +8,10 @@ namespace SantaNavaja.Controllers
     public class BarberosController : Controller
     {
         private readonly SantaNavajaContext _context;
-
-        // Inyección de dependencias
         public BarberosController(SantaNavajaContext context)
         {
             _context = context;
         }
-
-        // ========================================
-        // READ: LISTADO, BÚSQUEDA Y FILTROS
-        // ========================================
-
-        // GET: Barberos
         public async Task<IActionResult> Index(
             string? buscar,
             string? estado)
@@ -27,8 +19,6 @@ namespace SantaNavaja.Controllers
             var barberos = _context.Barberos
                 .AsNoTracking()
                 .AsQueryable();
-
-            // Búsqueda por información del barbero
             if (!string.IsNullOrWhiteSpace(buscar))
             {
                 buscar = buscar.Trim();
@@ -40,8 +30,6 @@ namespace SantaNavaja.Controllers
                     b.Especialidad.Contains(buscar) ||
                     b.Telefono.Contains(buscar));
             }
-
-            // Filtrar por estado
             switch (estado)
             {
                 case "activos":
@@ -56,12 +44,8 @@ namespace SantaNavaja.Controllers
                     estado = "todos";
                     break;
             }
-
-            // Conservar los filtros seleccionados
             ViewData["Buscar"] = buscar;
             ViewData["Estado"] = estado;
-
-            // Indicadores generales del personal
             ViewData["TotalBarberos"] =
                 await _context.Barberos.CountAsync();
 
@@ -70,20 +54,12 @@ namespace SantaNavaja.Controllers
 
             ViewData["BarberosInactivos"] =
                 await _context.Barberos.CountAsync(b => !b.Activo);
-
-            // Ordenar alfabéticamente
             return View(await barberos
                 .OrderBy(b => b.Apellidos)
                 .ThenBy(b => b.Nombre)
                 .ThenBy(b => b.IdBarbero)
                 .ToListAsync());
         }
-
-        // ========================================
-        // READ: DETALLES DEL BARBERO
-        // ========================================
-
-        // GET: Barberos/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -102,12 +78,6 @@ namespace SantaNavaja.Controllers
 
             return View(barbero);
         }
-
-        // ========================================
-        // CREATE: REGISTRAR BARBERO
-        // ========================================
-
-        // GET: Barberos/Create
         public IActionResult Create()
         {
             return View(new Barbero
@@ -115,8 +85,6 @@ namespace SantaNavaja.Controllers
                 Activo = true
             });
         }
-
-        // POST: Barberos/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -130,7 +98,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // Los nuevos barberos estarán activos
                 barbero.Activo = true;
 
                 _context.Barberos.Add(barbero);
@@ -150,12 +117,6 @@ namespace SantaNavaja.Controllers
 
             return View(barbero);
         }
-
-        // ========================================
-        // UPDATE: EDITAR BARBERO
-        // ========================================
-
-        // GET: Barberos/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -174,8 +135,6 @@ namespace SantaNavaja.Controllers
 
             return View(barbero);
         }
-
-        // POST: Barberos/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -203,7 +162,6 @@ namespace SantaNavaja.Controllers
 
             try
             {
-                // Actualizar exclusivamente los campos permitidos
                 barberoExistente.Nombre = barbero.Nombre;
                 barberoExistente.Apellidos = barbero.Apellidos;
                 barberoExistente.Especialidad = barbero.Especialidad;
@@ -237,12 +195,6 @@ namespace SantaNavaja.Controllers
 
             return View(barbero);
         }
-
-        // ========================================
-        // DELETE: ELIMINAR BARBERO
-        // ========================================
-
-        // GET: Barberos/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -261,8 +213,6 @@ namespace SantaNavaja.Controllers
 
             return View(barbero);
         }
-
-        // POST: Barberos/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -274,8 +224,6 @@ namespace SantaNavaja.Controllers
             {
                 return NotFound();
             }
-
-            // Verificar citas asociadas
             bool tieneCitas = await _context.Citas
                 .AnyAsync(c => c.IdBarbero == id);
 
@@ -305,10 +253,6 @@ namespace SantaNavaja.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
-        // ========================================
-        // MÉTODOS AUXILIARES
-        // ========================================
 
         private async Task<bool> BarberoExists(int id)
         {

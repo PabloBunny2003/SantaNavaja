@@ -23,8 +23,6 @@
 }
 
 <div class="container mt-4">
-
-    @* Encabezado *@
     <h1>Eliminar cita #@Model.IdCita</h1>
 
     <p class="text-muted">
@@ -33,8 +31,6 @@
     </p>
 
     <hr />
-
-    @* Advertencia de eliminación *@
     <div class="alert alert-danger" role="alert">
 
         <h5 class="alert-heading">
@@ -51,8 +47,6 @@
         </p>
 
     </div>
-
-    @* Alternativa para conservar el historial *@
     @if (puedeCancelar)
     {
         <div class="alert alert-warning" role="alert">
@@ -90,8 +84,6 @@
 
         </div>
     }
-
-    @* Información de la reservación *@
     <div class="card shadow-sm">
 
         <div class="card-header bg-dark text-white">
@@ -103,8 +95,6 @@
         <div class="card-body">
 
             <dl class="row">
-
-                @* Identificador *@
                 <dt class="col-sm-4">
                     Identificador
                 </dt>
@@ -112,8 +102,6 @@
                 <dd class="col-sm-8">
                     @Model.IdCita
                 </dd>
-
-                @* Cliente *@
                 <dt class="col-sm-4">
                     Cliente
                 </dt>
@@ -126,8 +114,6 @@
                         : "No disponible")
 
                 </dd>
-
-                @* Barbero *@
                 <dt class="col-sm-4">
                     Barbero
                 </dt>
@@ -140,8 +126,6 @@
                         : "No disponible")
 
                 </dd>
-
-                @* Servicio *@
                 <dt class="col-sm-4">
                     Servicio
                 </dt>
@@ -152,8 +136,6 @@
                         ?? "No disponible")
 
                 </dd>
-
-                @* Fecha de la cita *@
                 <dt class="col-sm-4">
                     Fecha
                 </dt>
@@ -163,8 +145,6 @@
                     @Model.FechaHora.ToString("dd/MM/yyyy")
 
                 </dd>
-
-                @* Hora de inicio *@
                 <dt class="col-sm-4">
                     Hora de inicio
                 </dt>
@@ -174,8 +154,6 @@
                     @Model.FechaHora.ToString("HH:mm")
 
                 </dd>
-
-                @* Finalización *@
                 <dt class="col-sm-4">
                     Hora de finalización
                 </dt>
@@ -185,8 +163,6 @@
                     @horaFin.ToString("dd/MM/yyyy HH:mm")
 
                 </dd>
-
-                @* Precio acordado *@
                 <dt class="col-sm-4">
                     Precio acordado
                 </dt>
@@ -197,8 +173,6 @@
                         "C2", cultura) MXN
 
                 </dd>
-
-                @* Duración acordada *@
                 <dt class="col-sm-4">
                     Duración acordada
                 </dt>
@@ -208,8 +182,6 @@
                     @Model.DuracionAcordada minutos
 
                 </dd>
-
-                @* Estado *@
                 <dt class="col-sm-4">
                     Estado
                 </dt>
@@ -223,8 +195,6 @@
                     </span>
 
                 </dd>
-
-                @* Fecha de registro *@
                 <dt class="col-sm-4">
                     Fecha de registro
                 </dt>
@@ -235,8 +205,6 @@
                         "dd/MM/yyyy HH:mm")
 
                 </dd>
-
-                @* Observaciones *@
                 <dt class="col-sm-4">
                     Observaciones
                 </dt>
@@ -251,8 +219,6 @@
             </dl>
 
         </div>
-
-        @* Formulario de eliminación *@
         <div class="card-footer">
 
             <form asp-action="Delete"
