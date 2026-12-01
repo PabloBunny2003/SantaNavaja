@@ -1,0 +1,435 @@
+@model SantaNavaja.Models.Cita
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Detalles de la cita";
+
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+
+    var horaFin = Model.FechaHora
+        .AddMinutes(Model.DuracionAcordada);
+
+    var claseEstado = Model.Estado switch
+    {
+        "Pendiente" => "bg-warning text-dark",
+        "Confirmada" => "bg-primary",
+        "Completada" => "bg-success",
+        "Cancelada" => "bg-danger",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="container mt-4">
+
+    @* Encabezado *@
+    <div class="d-flex flex-wrap justify-content-between
+        align-items-center mb-4">
+
+        <div>
+
+            <h1>Detalles de la cita #@Model.IdCita</h1>
+
+            <p class="text-muted">
+                Consulta la información completa
+                de la reservación.
+            </p>
+
+        </div>
+
+        <span class="badge @claseEstado fs-6">
+            @Model.Estado
+        </span>
+
+    </div>
+
+    <hr />
+
+    <div class="row g-4">
+
+        @* Información del cliente *@
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white">
+                    Información del cliente
+                </div>
+
+                <div class="card-body">
+
+                    <dl class="row mb-0">
+
+                        <dt class="col-sm-4">Nombre</dt>
+
+                        <dd class="col-sm-8">
+
+                            @(Model.Cliente != null
+                                ? Model.Cliente.Nombre + " " +
+                                  Model.Cliente.Apellidos
+                                : "No disponible")
+
+                        </dd>
+
+                        <dt class="col-sm-4">Teléfono</dt>
+
+                        <dd class="col-sm-8">
+
+                            @(Model.Cliente?.Telefono
+                                ?? "No disponible")
+
+                        </dd>
+
+                        <dt class="col-sm-4">Correo</dt>
+
+                        <dd class="col-sm-8">
+
+                            @(string.IsNullOrWhiteSpace(
+                                Model.Cliente?.Correo)
+                                ? "Sin correo registrado"
+                                : Model.Cliente?.Correo)
+
+                        </dd>
+
+                    </dl>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a asp-controller="Clientes"
+                       asp-action="Details"
+                       asp-route-id="@Model.IdCliente"
+                       class="btn btn-outline-info btn-sm">
+
+                        Consultar cliente
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Información del barbero *@
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white">
+                    Información del barbero
+                </div>
+
+                <div class="card-body">
+
+                    <dl class="row mb-0">
+
+                        <dt class="col-sm-4">Nombre</dt>
+
+                        <dd class="col-sm-8">
+
+                            @(Model.Barbero != null
+                                ? Model.Barbero.Nombre + " " +
+                                  Model.Barbero.Apellidos
+                                : "No disponible")
+
+                        </dd>
+
+                        <dt class="col-sm-4">Especialidad</dt>
+
+                        <dd class="col-sm-8">
+
+                            @(Model.Barbero?.Especialidad
+                                ?? "No disponible")
+
+                        </dd>
+
+                        <dt class="col-sm-4">Disponibilidad</dt>
+
+                        <dd class="col-sm-8">
+
+                            @if (Model.Barbero?.Activo == true)
+                            {
+                                <span class="badge bg-success">
+                                    Activo
+                                </span>
+                            }
+                            else if (Model.Barbero?.Activo == false)
+                            {
+                                <span class="badge bg-secondary">
+                                    Inactivo
+                                </span>
+                            }
+                            else
+                            {
+                                <span>No disponible</span>
+                            }
+
+                        </dd>
+
+                    </dl>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a asp-controller="Barberos"
+                       asp-action="Details"
+                       asp-route-id="@Model.IdBarbero"
+                       class="btn btn-outline-info btn-sm">
+
+                        Consultar barbero
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Información del servicio *@
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white">
+                    Información del servicio
+                </div>
+
+                <div class="card-body">
+
+                    <h4 class="mb-4">
+
+                        @(Model.Servicio?.Nombre
+                            ?? "Servicio no disponible")
+
+                    </h4>
+
+                    <div class="row">
+
+                        <div class="col-6">
+
+                            <h6 class="text-muted">
+                                Precio acordado
+                            </h6>
+
+                            <h3 class="text-success">
+
+                                @Model.PrecioAcordado.ToString(
+                                    "C2", cultura)
+
+                            </h3>
+
+                            <small class="text-muted">MXN</small>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <h6 class="text-muted">
+                                Duración acordada
+                            </h6>
+
+                            <h3>
+                                @Model.DuracionAcordada min
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="alert alert-info mb-0">
+
+                        Estos valores corresponden al precio
+                        y duración acordados en la reservación,
+                        independientemente de los cambios
+                        posteriores en el catálogo.
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a asp-controller="Servicios"
+                       asp-action="Details"
+                       asp-route-id="@Model.IdServicio"
+                       class="btn btn-outline-info btn-sm">
+
+                        Consultar servicio
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Información de la agenda *@
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white">
+                    Fecha y horario
+                </div>
+
+                <div class="card-body">
+
+                    <dl class="row">
+
+                        <dt class="col-sm-5">Fecha de la cita</dt>
+
+                        <dd class="col-sm-7">
+
+                            @Model.FechaHora.ToString(
+                                "dd/MM/yyyy")
+
+                        </dd>
+
+                        <dt class="col-sm-5">Hora de inicio</dt>
+
+                        <dd class="col-sm-7">
+
+                            @Model.FechaHora.ToString("HH:mm")
+
+                        </dd>
+
+                        <dt class="col-sm-5">Finalización</dt>
+
+                        <dd class="col-sm-7">
+
+                            @horaFin.ToString("dd/MM/yyyy HH:mm")
+
+                        </dd>
+
+                        <dt class="col-sm-5">Fecha de registro</dt>
+
+                        <dd class="col-sm-7">
+
+                            @Model.FechaRegistro.ToString(
+                                "dd/MM/yyyy HH:mm")
+
+                        </dd>
+
+                        <dt class="col-sm-5">Estado</dt>
+
+                        <dd class="col-sm-7">
+
+                            <span class="badge @claseEstado">
+                                @Model.Estado
+                            </span>
+
+                        </dd>
+
+                    </dl>
+
+                    @if (Model.Estado == "Cancelada")
+                    {
+                        <div class="alert alert-danger mb-0">
+
+                            Esta cita fue cancelada y ya no
+                            ocupa un espacio en la agenda.
+
+                        </div>
+                    }
+                    else if (Model.Estado == "Completada")
+                    {
+                        <div class="alert alert-success mb-0">
+
+                            Esta cita ha sido completada.
+
+                        </div>
+                    }
+                    else if (Model.Estado == "Confirmada")
+                    {
+                        <div class="alert alert-primary mb-0">
+
+                            La reservación está confirmada.
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning mb-0">
+
+                            La reservación está pendiente
+                            de confirmación.
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @* Observaciones *@
+        <div class="col-12">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    Observaciones
+                </div>
+
+                <div class="card-body">
+
+                    @if (string.IsNullOrWhiteSpace(
+                        Model.Observaciones))
+                    {
+                        <p class="text-muted mb-0">
+
+                            No se registraron observaciones
+                            para esta cita.
+
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="mb-0"
+                           style="white-space: pre-wrap;">@Model.Observaciones</p>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    @* Botones de administración *@
+    <div class="d-flex flex-wrap gap-2 mt-4">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.IdCita"
+           class="btn btn-warning">
+
+            Editar cita
+
+        </a>
+
+        <a asp-action="Delete"
+           asp-route-id="@Model.IdCita"
+           class="btn btn-outline-danger">
+
+            Eliminar cita
+
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            Volver al listado
+
+        </a>
+
+    </div>
+
+</div>
