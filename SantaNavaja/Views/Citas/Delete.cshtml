@@ -1,0 +1,294 @@
+@model SantaNavaja.Models.Cita
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Eliminar cita";
+
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+
+    var horaFin = Model.FechaHora
+        .AddMinutes(Model.DuracionAcordada);
+
+    var claseEstado = Model.Estado switch
+    {
+        "Pendiente" => "bg-warning text-dark",
+        "Confirmada" => "bg-primary",
+        "Completada" => "bg-success",
+        "Cancelada" => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+    bool puedeCancelar =
+        Model.Estado is "Pendiente" or "Confirmada";
+}
+
+<div class="container mt-4">
+
+    @* Encabezado *@
+    <h1>Eliminar cita #@Model.IdCita</h1>
+
+    <p class="text-muted">
+        Revisa la información antes de eliminar
+        definitivamente la reservación.
+    </p>
+
+    <hr />
+
+    @* Advertencia de eliminación *@
+    <div class="alert alert-danger" role="alert">
+
+        <h5 class="alert-heading">
+            ¿Estás seguro de eliminar esta cita?
+        </h5>
+
+        <p class="mb-0">
+
+            Esta acción es permanente y no se puede deshacer.
+            Se eliminarán los datos de la reservación,
+            incluyendo el precio acordado, la duración
+            y las observaciones.
+
+        </p>
+
+    </div>
+
+    @* Alternativa para conservar el historial *@
+    @if (puedeCancelar)
+    {
+        <div class="alert alert-warning" role="alert">
+
+            <h6 class="alert-heading">
+                Considera cancelar la reservación
+            </h6>
+
+            <p class="mb-2">
+
+                Si el cliente ya no necesita el servicio,
+                puedes cambiar el estado de la cita
+                a Cancelada para liberar el horario
+                sin perder su historial.
+
+            </p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdCita"
+               class="btn btn-outline-dark btn-sm">
+
+                Editar estado de la cita
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+
+            Esta reservación ha alcanzado un estado final.
+            Eliminarla ocasionará la pérdida de su
+            información histórica.
+
+        </div>
+    }
+
+    @* Información de la reservación *@
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+
+            Información de la reservación
+
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                @* Identificador *@
+                <dt class="col-sm-4">
+                    Identificador
+                </dt>
+
+                <dd class="col-sm-8">
+                    @Model.IdCita
+                </dd>
+
+                @* Cliente *@
+                <dt class="col-sm-4">
+                    Cliente
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @(Model.Cliente != null
+                        ? Model.Cliente.Nombre + " " +
+                          Model.Cliente.Apellidos
+                        : "No disponible")
+
+                </dd>
+
+                @* Barbero *@
+                <dt class="col-sm-4">
+                    Barbero
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @(Model.Barbero != null
+                        ? Model.Barbero.Nombre + " " +
+                          Model.Barbero.Apellidos
+                        : "No disponible")
+
+                </dd>
+
+                @* Servicio *@
+                <dt class="col-sm-4">
+                    Servicio
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @(Model.Servicio?.Nombre
+                        ?? "No disponible")
+
+                </dd>
+
+                @* Fecha de la cita *@
+                <dt class="col-sm-4">
+                    Fecha
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @Model.FechaHora.ToString("dd/MM/yyyy")
+
+                </dd>
+
+                @* Hora de inicio *@
+                <dt class="col-sm-4">
+                    Hora de inicio
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @Model.FechaHora.ToString("HH:mm")
+
+                </dd>
+
+                @* Finalización *@
+                <dt class="col-sm-4">
+                    Hora de finalización
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @horaFin.ToString("dd/MM/yyyy HH:mm")
+
+                </dd>
+
+                @* Precio acordado *@
+                <dt class="col-sm-4">
+                    Precio acordado
+                </dt>
+
+                <dd class="col-sm-8 fw-semibold">
+
+                    @Model.PrecioAcordado.ToString(
+                        "C2", cultura) MXN
+
+                </dd>
+
+                @* Duración acordada *@
+                <dt class="col-sm-4">
+                    Duración acordada
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @Model.DuracionAcordada minutos
+
+                </dd>
+
+                @* Estado *@
+                <dt class="col-sm-4">
+                    Estado
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    <span class="badge @claseEstado">
+
+                        @Model.Estado
+
+                    </span>
+
+                </dd>
+
+                @* Fecha de registro *@
+                <dt class="col-sm-4">
+                    Fecha de registro
+                </dt>
+
+                <dd class="col-sm-8">
+
+                    @Model.FechaRegistro.ToString(
+                        "dd/MM/yyyy HH:mm")
+
+                </dd>
+
+                @* Observaciones *@
+                <dt class="col-sm-4">
+                    Observaciones
+                </dt>
+
+                <dd class="col-sm-8"
+                    style="white-space: pre-wrap;">
+                    @(string.IsNullOrWhiteSpace(Model.Observaciones)
+                        ? "Sin observaciones"
+                        : Model.Observaciones)
+                </dd>
+
+            </dl>
+
+        </div>
+
+        @* Formulario de eliminación *@
+        <div class="card-footer">
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.IdCita"
+                  method="post">
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        Eliminar definitivamente
+
+                    </button>
+
+                    <a asp-action="Details"
+                       asp-route-id="@Model.IdCita"
+                       class="btn btn-outline-info">
+
+                        Ver detalles
+
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Volver sin eliminar
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

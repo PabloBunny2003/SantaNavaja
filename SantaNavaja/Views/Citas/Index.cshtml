@@ -1,0 +1,449 @@
+@model IEnumerable<SantaNavaja.Models.Cita>
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Citas";
+
+    var cultura = CultureInfo.GetCultureInfo("es-MX");
+
+    var estado = ViewData["Estado"]?.ToString() ?? "todos";
+
+    var barberos = ViewData["Barberos"] as SelectList;
+}
+
+<div class="container mt-4">
+
+    @* Encabezado del módulo *@
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Citas</h1>
+
+            <p class="text-muted">
+                Administración de reservaciones de SantaNavaja.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            Nueva cita
+        </a>
+
+    </div>
+
+    @* Notificaciones *@
+    @if (TempData["Success"] is string mensajeExito)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @mensajeExito
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] is string mensajeError)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
+            @mensajeError
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+    @* Indicadores generales *@
+    <div class="row row-cols-2 row-cols-lg-5 g-3 mb-4">
+
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">Total de citas</h6>
+
+                    <h2>@ViewData["TotalCitas"]</h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">Pendientes</h6>
+
+                    <h2 class="text-warning">
+                        @ViewData["CitasPendientes"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">Confirmadas</h6>
+
+                    <h2 class="text-primary">
+                        @ViewData["CitasConfirmadas"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">Completadas</h6>
+
+                    <h2 class="text-success">
+                        @ViewData["CitasCompletadas"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h6 class="text-muted">Canceladas</h6>
+
+                    <h2 class="text-danger">
+                        @ViewData["CitasCanceladas"]
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @* Buscador y filtros *@
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-action="Index" method="get">
+
+                <div class="row g-3">
+
+                    @* Buscador *@
+                    <div class="col-md-6">
+
+                        <label for="buscar" class="form-label">
+                            Buscar reservación
+                        </label>
+
+                        <input type="search"
+                               id="buscar"
+                               name="buscar"
+                               value="@ViewData["Buscar"]"
+                               class="form-control"
+                               placeholder="Cliente, barbero o servicio..." />
+
+                    </div>
+
+                    @* Filtro por estado *@
+                    <div class="col-md-6">
+
+                        <label for="estado" class="form-label">
+                            Estado
+                        </label>
+
+                        <select id="estado"
+                                name="estado"
+                                class="form-select">
+
+                            <option value="todos"
+                                    selected="@(estado == "todos")">
+                                Todos los estados
+                            </option>
+
+                            <option value="Pendiente"
+                                    selected="@(estado == "Pendiente")">
+                                Pendientes
+                            </option>
+
+                            <option value="Confirmada"
+                                    selected="@(estado == "Confirmada")">
+                                Confirmadas
+                            </option>
+
+                            <option value="Completada"
+                                    selected="@(estado == "Completada")">
+                                Completadas
+                            </option>
+
+                            <option value="Cancelada"
+                                    selected="@(estado == "Cancelada")">
+                                Canceladas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    @* Filtro por fecha *@
+                    <div class="col-md-6">
+
+                        <label for="fecha" class="form-label">
+                            Fecha de la cita
+                        </label>
+
+                        <input type="date"
+                               id="fecha"
+                               name="fecha"
+                               value="@ViewData["Fecha"]"
+                               class="form-control" />
+
+                    </div>
+
+                    @* Filtro por barbero *@
+                    <div class="col-md-6">
+
+                        <label for="idBarbero" class="form-label">
+                            Barbero
+                        </label>
+
+                        <select id="idBarbero"
+                                name="idBarbero"
+                                class="form-select">
+
+                            <option value="">
+                                Todos los barberos
+                            </option>
+
+                            @if (barberos != null)
+                            {
+                                foreach (var barbero in barberos)
+                                {
+                                    <option value="@barbero.Value"
+                                            selected="@barbero.Selected">
+                                        @barbero.Text
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    @* Botones de búsqueda *@
+                    <div class="col-12">
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-dark">
+                                Aplicar filtros
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Limpiar filtros
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    @* Contador de resultados *@
+    <p class="text-muted">
+
+        Reservaciones encontradas:
+
+        <strong>@Model.Count()</strong>
+
+    </p>
+
+    @* Tabla de reservaciones *@
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Barbero</th>
+                    <th>Servicio</th>
+                    <th>Fecha y horario</th>
+                    <th>Precio (MXN)</th>
+                    <th>Duración</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        var horaFin = item.FechaHora
+                            .AddMinutes(item.DuracionAcordada);
+
+                        var claseEstado = item.Estado switch
+                        {
+                            "Pendiente" => "bg-warning text-dark",
+                            "Confirmada" => "bg-primary",
+                            "Completada" => "bg-success",
+                            "Cancelada" => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+
+                        <tr>
+
+                            <td>@item.IdCita</td>
+
+                            <td class="fw-semibold">
+
+                                @(item.Cliente != null
+                                    ? item.Cliente.Nombre + " " +
+                                      item.Cliente.Apellidos
+                                    : "Sin cliente")
+
+                            </td>
+
+                            <td>
+
+                                @(item.Barbero != null
+                                    ? item.Barbero.Nombre + " " +
+                                      item.Barbero.Apellidos
+                                    : "Sin barbero")
+
+                            </td>
+
+                            <td>
+
+                                @(item.Servicio?.Nombre
+                                    ?? "Sin servicio")
+
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    @item.FechaHora.ToString("dd/MM/yyyy")
+                                </strong>
+
+                                <br />
+
+                                <small class="text-muted">
+
+                                    @item.FechaHora.ToString("HH:mm")
+                                    -
+                                    @horaFin.ToString("HH:mm")
+
+                                    @if (horaFin.Date != item.FechaHora.Date)
+                                    {
+                                        <span>
+                                            (@horaFin.ToString("dd/MM/yyyy"))
+                                        </span>
+                                    }
+
+                                </small>
+
+                            </td>
+
+                            <td class="fw-semibold">
+
+                                @item.PrecioAcordado.ToString("C2", cultura)
+
+                            </td>
+
+                            <td>
+
+                                @item.DuracionAcordada min
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge @claseEstado">
+                                    @item.Estado
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdCita"
+                                       class="btn btn-outline-info btn-sm">
+                                        Detalles
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IdCita"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IdCita"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="9"
+                            class="text-center text-muted py-4">
+
+                            No se encontraron reservaciones.
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
